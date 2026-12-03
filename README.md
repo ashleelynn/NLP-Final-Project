@@ -34,12 +34,15 @@ Three questions:
 .
 ├── notebooks/
 │   └── WebWM_Colab.ipynb      # end-to-end milestone run (Colab, T4)
-└── src/
-    ├── metrics.py             # exact + ID-free F1, change detection
-    ├── wm_common.py           # prompt + page-context variants (E2)
-    ├── prepare_data.py        # download, clean, split by task
-    ├── baseline_nochange.py   # trivial baseline
-    └── run_model.py           # zero-shot / LoRA train / adapter eval
+├── src/
+│   ├── metrics.py             # exact + ID-free F1, change detection
+│   ├── wm_common.py           # prompt + page-context variants (E2)
+│   ├── prepare_data.py        # download, clean, split by task
+│   ├── baseline_nochange.py   # trivial baseline
+│   └── run_model.py           # zero-shot / LoRA train / adapter eval
+└── submissions/
+    ├── proposal.pdf           # project proposal
+    └── milestone.pdf          # project milestone
 ```
 
 ## Quick start
