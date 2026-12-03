@@ -1,0 +1,27 @@
+# Data and model artifacts
+data/
+runs/
+*.parquet
+*.jsonl
+*.zip
+adapter/
+checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Hugging Face / Colab
+.cache/
+~/.cache/
