@@ -18,6 +18,8 @@ export AWS_PROFILE=${AWS_PROFILE:-nlp-final-project}
 export AWS_REGION=${AWS_REGION:-us-east-2}
 export AWS_DEFAULT_REGION=$AWS_REGION
 export AWS_PAGER=""
+# keys in the environment would override the profile's sign-in
+unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 TAG=webwm
 ROLE=webwm-gpu-instance
