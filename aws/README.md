@@ -23,6 +23,20 @@ The scripts use the `nlp-final-project` profile and `us-east-2` (override with `
 They create one S3 bucket, an IAM role that can only use that bucket, and a security group with no inbound access.
 No SSH key is needed. If you need a shell on an instance, use Session Manager.
 
+## No EC2 GPU quota yet? Use SageMaker training jobs
+
+New accounts start with an EC2 GPU quota of 0, and raising it needs AWS approval. SageMaker training jobs
+have separate quotas, and this account already has 1 each for ml.g5.xlarge, ml.g6.xlarge and ml.g5.2xlarge, so:
+
+```bash
+aws/webwm.sh launch-sm all     # part1 on ml.g5.xlarge, part2 on ml.g5.2xlarge, milestone on ml.g6.xlarge
+```
+
+The jobs are the same and results go to the same S3 folders, so `status`, `fetch` and `stop` work for both routes.
+SageMaker charges more per hour (us-east-2: ml.g6.xlarge $1.13, ml.g5.xlarge $1.26, ml.g5.2xlarge $1.52),
+so all three come to about $14 and finish in about 5 h. The ml.g5.2xlarge has the same A10G GPU as the ml.g5.xlarge,
+just more CPU and memory. Each job stops by itself when done, or after `--max-hours` (default 14).
+
 ## Restarting a job
 
 `aws/webwm.sh launch part2` starts a fresh instance. It restores finished runs from S3 and skips them.

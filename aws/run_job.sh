@@ -1,23 +1,29 @@
 #!/usr/bin/env bash
-# Runs on the GPU instance. Does the work of one notebook, saves results to S3 as it goes,
-# then shuts the instance down (it was launched to terminate on shutdown).
+# Runs on the GPU machine and does the work of one notebook, saving results to S3 as it goes.
 #
-#   bash run_job.sh <milestone|part1|part2> s3://<bucket>/<job>
+#   bash run_job.sh <job> s3://<bucket>/<job>   on an EC2 instance: syncs to S3 itself, then shuts
+#                                               the instance down (it was launched to terminate on shutdown)
+#   bash run_job.sh <job> sagemaker             in a SageMaker training job: writes to /opt/ml/checkpoints,
+#                                               which SageMaker copies to S3 and restores on a restart
 #
 # Expects the notebooks next to this script (webwm.sh launch puts them there).
 # Safe to run again: results already in S3 are restored first and finished runs are skipped,
 # so a replacement for an interrupted Spot instance picks up where the last one stopped.
 set -uo pipefail
 JOB=${1:?job: milestone, part1 or part2}
-DEST=${2:?s3 destination}
+DEST=${2:?s3 destination or sagemaker}
 HERE=$(cd "$(dirname "$0")" && pwd)
-WORK=/opt/webwm/work/$JOB
+SM=0; WORK=/opt/webwm/work/$JOB
+if [ "$DEST" = sagemaker ]; then SM=1; WORK=${WEBWM_WORK:-/opt/ml/checkpoints}; fi
 mkdir -p "$WORK" && cd "$WORK" || exit 1
 exec > >(tee -a "$WORK/job.log") 2>&1
 
 say() { echo "[$(date -u +%F' '%H:%M:%S)Z] $*"; }
-status() { echo "$1" | aws s3 cp - "$DEST/STATUS" --only-show-errors || true; }
+status() {
+  if [ $SM = 1 ]; then echo "$1" > "$WORK/STATUS"; else echo "$1" | aws s3 cp - "$DEST/STATUS" --only-show-errors || true; fi
+}
 push() {
+  [ $SM = 1 ] && return 0   # SageMaker uploads everything in the checkpoint folder by itself
   [ -d runs ] && aws s3 sync runs "$DEST/runs" --only-show-errors
   aws s3 cp "$WORK/job.log" "$DEST/job.log" --only-show-errors
 }
@@ -27,7 +33,7 @@ finish() {
   if [ "$code" = 0 ]; then status "finished $(date -u +%FT%TZ)"; else status "failed (exit $code) $(date -u +%FT%TZ)"; fi
   say "job ended with exit code $code"
   push || true
-  if [ "${WEBWM_NO_SHUTDOWN:-0}" != 1 ]; then say "shutting down"; shutdown -h now; fi
+  if [ $SM = 0 ] && [ "${WEBWM_NO_SHUTDOWN:-0}" != 1 ]; then say "shutting down"; shutdown -h now; fi
 }
 
 case "$JOB" in
@@ -43,7 +49,9 @@ status "starting $(date -u +%FT%TZ)"
 say "job $JOB on $(nvidia-smi -L 2>/dev/null | head -1)"
 
 # Python: the Deep Learning AMI ships PyTorch with CUDA in /opt/pytorch (older ones: a conda env).
-if [ -f /opt/pytorch/bin/activate ]; then
+if [ $SM = 1 ]; then
+  :   # the SageMaker PyTorch image already has it on PATH
+elif [ -f /opt/pytorch/bin/activate ]; then
   source /opt/pytorch/bin/activate
 elif [ -f /opt/conda/etc/profile.d/conda.sh ]; then
   source /opt/conda/etc/profile.d/conda.sh && conda activate pytorch
@@ -65,9 +73,13 @@ for c in json.load(open(sys.argv[1]))["cells"]:
 EOF
 
 mkdir -p runs
-aws s3 sync "$DEST/runs" runs --only-show-errors && say "restored $(ls runs | wc -l) earlier runs from S3"
-( while sleep 300; do push; done ) &
-SYNC_PID=$!
+if [ $SM = 1 ]; then
+  say "$(ls runs | wc -l) earlier runs restored by SageMaker"
+else
+  aws s3 sync "$DEST/runs" runs --only-show-errors && say "restored $(ls runs | wc -l) earlier runs from S3"
+  ( while sleep 300; do push; done ) &
+  SYNC_PID=$!
+fi
 
 data() {  # the download site sometimes refuses the first request
   for wait in 0 30 60 120; do

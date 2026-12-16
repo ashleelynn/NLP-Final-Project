@@ -6,6 +6,10 @@
 #       --type g5.xlarge    instance type (default g5.xlarge: NVIDIA A10G, 24 GB)
 #       --spot              use Spot capacity (cheaper; an interrupted job resumes when relaunched)
 #       --max-hours 14      hard stop: the instance terminates itself after this long
+#   aws/webwm.sh launch-sm <job>... [--type ml.g5.xlarge] [--max-hours 14]
+#                                            the same jobs as SageMaker training jobs, which have their own
+#                                            GPU quota (by default part1 on ml.g5.xlarge, part2 on
+#                                            ml.g5.2xlarge, milestone on ml.g6.xlarge: one of each)
 #   aws/webwm.sh status                      instances, job status and the last log lines
 #   aws/webwm.sh logs <job>                  the whole log of one job
 #   aws/webwm.sh fetch                       download every job's results to ./results/
@@ -23,6 +27,8 @@ unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 TAG=webwm
 ROLE=webwm-gpu-instance
+SM_ROLE=webwm-sagemaker
+SM_IMAGE=pytorch-training:2.7.1-gpu-py312-cu128-ubuntu22.04-sagemaker
 CANDIDATES="g4dn.xlarge g6.xlarge g5.xlarge g6e.xlarge"
 
 die() { echo "error: $*" >&2; exit 1; }
@@ -164,11 +170,70 @@ EOF
   echo; echo "Watch with: aws/webwm.sh status"
 }
 
+ensure_sm_role() {  # what a SageMaker training job may do: this bucket, its own logs, pull the AWS PyTorch image
+  local arn
+  if ! arn=$(aws iam get-role --role-name "$SM_ROLE" --query Role.Arn --output text 2>/dev/null); then
+    echo "creating IAM role $SM_ROLE" >&2
+    arn=$(aws iam create-role --role-name "$SM_ROLE" --query Role.Arn --output text --assume-role-policy-document \
+      '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"sagemaker.amazonaws.com"},"Action":"sts:AssumeRole"}]}')
+    aws iam put-role-policy --role-name "$SM_ROLE" --policy-name webwm-training --policy-document "{
+      \"Version\":\"2012-10-17\",\"Statement\":[
+        {\"Effect\":\"Allow\",\"Action\":[\"s3:ListBucket\"],\"Resource\":\"arn:aws:s3:::$(bucket)\"},
+        {\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:DeleteObject\"],\"Resource\":\"arn:aws:s3:::$(bucket)/*\"},
+        {\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogGroup\",\"logs:CreateLogStream\",\"logs:PutLogEvents\",\"logs:DescribeLogStreams\"],
+         \"Resource\":\"arn:aws:logs:$AWS_REGION:$(account):log-group:/aws/sagemaker/*\"},
+        {\"Effect\":\"Allow\",\"Action\":[\"cloudwatch:PutMetricData\",\"ecr:GetAuthorizationToken\"],\"Resource\":\"*\"},
+        {\"Effect\":\"Allow\",\"Action\":[\"ecr:BatchCheckLayerAvailability\",\"ecr:GetDownloadUrlForLayer\",\"ecr:BatchGetImage\"],
+         \"Resource\":\"arn:aws:ecr:$AWS_REGION:763104351884:repository/*\"}]}"
+    sleep 10   # new roles take a moment before SageMaker can use them
+  fi
+  echo "$arn"
+}
+
+cmd_launch-sm() {
+  local jobs=() type="" hours=14 b arn img
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --type) type=$2; shift 2 ;;
+      --max-hours) hours=$2; shift 2 ;;
+      all) jobs+=(milestone part1 part2); shift ;;
+      milestone|part1|part2) jobs+=("$1"); shift ;;
+      *) die "unknown argument $1" ;;
+    esac
+  done
+  [ ${#jobs[@]} -gt 0 ] || die "name a job: milestone, part1, part2 or all"
+  ensure_bucket; b=$(bucket); arn=$(ensure_sm_role)
+  img="763104351884.dkr.ecr.$AWS_REGION.amazonaws.com/$SM_IMAGE"
+  aws s3 cp "$ROOT/aws/run_job.sh" "s3://$b/code/run_job.sh" --only-show-errors
+  aws s3 cp "$ROOT/notebooks/" "s3://$b/code/" --recursive --exclude '*' --include '*.ipynb' --only-show-errors
+  for job in "${jobs[@]}"; do
+    local t=$type name
+    if [ -z "$t" ]; then
+      case $job in part1) t=ml.g5.xlarge ;; part2) t=ml.g5.2xlarge ;; milestone) t=ml.g6.xlarge ;; esac
+    fi
+    name="webwm-$job-$(date -u +%m%d-%H%M%S)"
+    aws sagemaker create-training-job --training-job-name "$name" --role-arn "$arn" \
+      --algorithm-specification "{\"TrainingImage\":\"$img\",\"TrainingInputMode\":\"File\",
+        \"ContainerEntrypoint\":[\"bash\",\"/opt/ml/input/data/code/run_job.sh\"],\"ContainerArguments\":[\"$job\",\"sagemaker\"]}" \
+      --input-data-config "[{\"ChannelName\":\"code\",\"DataSource\":{\"S3DataSource\":{\"S3DataType\":\"S3Prefix\",
+        \"S3Uri\":\"s3://$b/code/\",\"S3DataDistributionType\":\"FullyReplicated\"}}}]" \
+      --output-data-config "{\"S3OutputPath\":\"s3://$b/sagemaker-output/\"}" \
+      --resource-config "{\"InstanceType\":\"$t\",\"InstanceCount\":1,\"VolumeSizeInGB\":100}" \
+      --stopping-condition "{\"MaxRuntimeInSeconds\":$((hours * 3600))}" \
+      --checkpoint-config "{\"S3Uri\":\"s3://$b/$job/\",\"LocalPath\":\"/opt/ml/checkpoints\"}" \
+      --tags Key=Project,Value=$TAG Key=Job,Value="$job" --query TrainingJobArn --output text >/dev/null
+    echo "started $job on $t: SageMaker training job $name   results -> s3://$b/$job/"
+  done
+  echo; echo "Watch with: aws/webwm.sh status"
+}
+
 cmd_status() {
   local b; b=$(bucket)
   aws ec2 describe-instances --filters Name=tag:Project,Values=$TAG \
     Name=instance-state-name,Values=pending,running,stopping,shutting-down \
     --query 'Reservations[].Instances[].[Tags[?Key==`Job`]|[0].Value,InstanceId,InstanceType,State.Name,LaunchTime]' --output table
+  aws sagemaker list-training-jobs --name-contains webwm --sort-by CreationTime --sort-order Descending --max-results 6 \
+    --query 'TrainingJobSummaries[].[TrainingJobName,TrainingJobStatus,CreationTime]' --output table
   for job in milestone part1 part2; do
     s=$(aws s3 cp "s3://$b/$job/STATUS" - 2>/dev/null) || continue
     echo; echo "== $job: $s"
@@ -182,10 +247,14 @@ cmd_stop() {
   local f=(Name=tag:Project,Values=$TAG Name=instance-state-name,Values=pending,running)
   [ -n "${1:-}" ] && f+=(Name=tag:Job,Values="$1")
   ids=$(aws ec2 describe-instances --filters "${f[@]}" --query 'Reservations[].Instances[].InstanceId' --output text)
+  for j in $(aws sagemaker list-training-jobs --name-contains "webwm-${1:-}" --status-equals InProgress \
+      --query 'TrainingJobSummaries[].TrainingJobName' --output text); do
+    aws sagemaker stop-training-job --training-job-name "$j" && echo "stopping SageMaker job $j"
+  done
   [ -n "$ids" ] && aws ec2 terminate-instances --instance-ids $ids --query 'TerminatingInstances[].[InstanceId,CurrentState.Name]' --output text || echo "nothing running"
 }
 
 case "${1:-}" in
-  check|launch|status|logs|fetch|stop) c=$1; shift; "cmd_$c" "$@" ;;
-  *) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  check|launch|launch-sm|status|logs|fetch|stop) c=$1; shift; "cmd_$c" "$@" ;;
+  *) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
