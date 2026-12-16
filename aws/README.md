@@ -59,6 +59,6 @@ g6.xlarge is the fallback if g5 capacity or quota is short. Use g6e.xlarge only 
    `check` shows the current quota. If it is too low, request an increase in Service Quotas:
    EC2 → "Running On-Demand G and VT instances" (or "All G and VT Spot Instance Requests" for Spot).
    Approval can take from minutes to a few days, so request it early.
-2. **Plan.** On the Free plan some services and instance types may not be available.
-   If launching fails with an access or plan error, check AWS Settings → Billing for the plan, or upgrade to the paid plan. Credits still apply.
+2. **Plan.** Free plan projects can launch these GPU instances: a dry run of g4dn, g5, g6 and g6e passed the permission check.
+   Usage is paid from the plan's credits (`aws freetier get-account-plan-state` shows what's left), and all three jobs need about $5–12.
 3. **Spend limit.** If your project has a spend limit, make sure it is above about $15.
