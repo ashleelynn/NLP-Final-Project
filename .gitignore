@@ -25,3 +25,6 @@ env/
 # Hugging Face / Colab
 .cache/
 ~/.cache/
+
+# downloaded by aws/webwm.sh fetch
+results/

@@ -52,6 +52,10 @@ Open `notebooks/WebWM_Colab.ipynb`, set a T4 runtime, then Run all.
 The notebook writes the `src/` files to the Colab working dir via `%%writefile`,
 then runs baselines, zero-shot, and E1 fine-tuning end-to-end.
 
+### On AWS GPUs
+`aws/webwm.sh launch all` runs each notebook on its own GPU instance and saves results to S3.
+See [`aws/README.md`](aws/README.md) for setup, and for the cost and time of each GPU type.
+
 ### Locally (GPU recommended)
 ```bash
 pip install torch transformers peft pandas huggingface_hub
