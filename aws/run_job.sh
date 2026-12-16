@@ -58,8 +58,24 @@ elif [ -f /opt/conda/etc/profile.d/conda.sh ]; then
 fi
 python -c 'import torch, sys; ok = torch.cuda.is_available(); print("torch", torch.__version__, "cuda", ok); sys.exit(0 if ok else 1)' \
   || { say "no CUDA PyTorch found"; status "failed: no GPU"; exit 1; }
-pip install -q peft transformers pandas pyarrow huggingface_hub
+pip install -q peft transformers pandas pyarrow huggingface_hub boto3
 pip uninstall -q -y torchao 2>/dev/null   # the notebooks do the same: peft refuses to load next to old torchao
+
+# Optional Hugging Face token (avoids anonymous-download throttling), from Secrets Manager secret webwm/hf-token.
+# Never printed. Without the secret, downloads stay anonymous.
+HF_TOKEN=$(python - 2>/dev/null <<'EOF'
+import json, os, boto3
+region = os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "us-east-2"
+s = boto3.client("secretsmanager", region_name=region).get_secret_value(SecretId="webwm/hf-token")["SecretString"].strip()
+try:
+    d = json.loads(s)
+    s = d.get("HF_TOKEN") or next(iter(d.values()))
+except ValueError:
+    pass
+print(s.strip())
+EOF
+) || HF_TOKEN=""
+if [ -n "$HF_TOKEN" ]; then export HF_TOKEN; say "using the Hugging Face token from Secrets Manager"; else unset HF_TOKEN; say "no Hugging Face token found; downloading anonymously"; fi
 
 # The notebook is the single source of truth: write out its %%writefile cells.
 python - "$HERE/$NB" <<'EOF'

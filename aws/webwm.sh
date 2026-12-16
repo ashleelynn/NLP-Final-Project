@@ -92,6 +92,12 @@ ensure_role() {  # lets the instances write results to this one bucket (and be r
   sleep 15   # new instance profiles take a moment before EC2 accepts them
 }
 
+allow_hf_secret() {  # lets a role read only the secret webwm/hf-token (the optional Hugging Face token)
+  aws iam put-role-policy --role-name "$1" --policy-name webwm-hf-token --policy-document "{
+    \"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"secretsmanager:GetSecretValue\",
+    \"Resource\":\"arn:aws:secretsmanager:$AWS_REGION:$(account):secret:webwm/hf-token-*\"}]}"
+}
+
 ensure_sg() {  # no inbound access at all; outbound only (Hugging Face downloads, S3)
   local vpc sg
   vpc=$(aws ec2 describe-vpcs --filters Name=is-default,Values=true --query 'Vpcs[0].VpcId' --output text)
@@ -127,7 +133,7 @@ cmd_launch() {
     die "quota too low. Request an increase in Service Quotas (EC2, 'Running On-Demand G and VT instances' or 'All G and VT Spot Instance Requests') to at least $need"
   fi
 
-  ensure_bucket; ensure_role; b=$(bucket)
+  ensure_bucket; ensure_role; allow_hf_secret "$ROLE"; b=$(bucket)
   read -r vpc sg < <(ensure_sg)
   subnets=$(aws ec2 describe-subnets --filters Name=vpc-id,Values="$vpc" Name=default-for-az,Values=true \
     --query 'Subnets[].SubnetId' --output text)
@@ -202,7 +208,7 @@ cmd_launch-sm() {
     esac
   done
   [ ${#jobs[@]} -gt 0 ] || die "name a job: milestone, part1, part2 or all"
-  ensure_bucket; b=$(bucket); arn=$(ensure_sm_role)
+  ensure_bucket; b=$(bucket); arn=$(ensure_sm_role); allow_hf_secret "$SM_ROLE"
   img="763104351884.dkr.ecr.$AWS_REGION.amazonaws.com/$SM_IMAGE"
   aws s3 cp "$ROOT/aws/run_job.sh" "s3://$b/code/run_job.sh" --only-show-errors
   aws s3 cp "$ROOT/notebooks/" "s3://$b/code/" --recursive --exclude '*' --include '*.ipynb' --only-show-errors
@@ -221,6 +227,7 @@ cmd_launch-sm() {
       --resource-config "{\"InstanceType\":\"$t\",\"InstanceCount\":1,\"VolumeSizeInGB\":100}" \
       --stopping-condition "{\"MaxRuntimeInSeconds\":$((hours * 3600))}" \
       --checkpoint-config "{\"S3Uri\":\"s3://$b/$job/\",\"LocalPath\":\"/opt/ml/checkpoints\"}" \
+      --environment AWS_DEFAULT_REGION="$AWS_REGION" \
       --tags Key=Project,Value=$TAG Key=Job,Value="$job" --query TrainingJobArn --output text >/dev/null
     echo "started $job on $t: SageMaker training job $name   results -> s3://$b/$job/"
   done
