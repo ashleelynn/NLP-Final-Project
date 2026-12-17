@@ -77,4 +77,4 @@ Constraints for each level:
 
 # Git commits
 
-Do not credit Claude in commits or pull requests: no `Co-Authored-By: Claude` line, no `Claude-Session` link, and no "Generated with Claude Code" footer.
+Do not credit Claude in commits or pull requests: no `Co-Authored-By: Claude` line, no `Claude-Session` link, and no "Generated with Claude Code" footer. Commit as the repo owner (Ashlee), never as Claude.
