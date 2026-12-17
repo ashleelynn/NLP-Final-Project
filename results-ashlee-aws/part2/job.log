@@ -1,0 +1,505 @@
+[2026-12-16 20:56:31Z] job part2 on GPU 0: NVIDIA A10G (UUID: GPU-073c6f8c-df07-402d-3030-245434a6900f)
+torch 2.7.1+cu128 cuda True
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+wrote metrics.py
+wrote wm_common.py
+wrote prepare_data.py
+wrote run_model.py
+wrote run_authors_model.py
+wrote run_all.py
+wrote summarize.py
+wrote backup.py
+[2026-12-16 20:56:45Z] 0 earlier runs restored by SageMaker
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+{
+  "rows_released": 6410,
+  "unparsed": 0,
+  "dropped_error_messages": 632,
+  "dropped_duplicates": 984,
+  "rows_clean": 4794,
+  "tasks": 615,
+  "train": {
+    "rows": 3773,
+    "tasks": 492,
+    "no_change_pct": 10.5,
+    "located_pct": 89.4,
+    "median_items": 9,
+    "sites": {
+      "gitlab": 670,
+      "map": 1108,
+      "other": 63,
+      "reddit": 462,
+      "shopping": 452,
+      "shopping_admin": 1018
+    }
+  },
+  "dev": {
+    "rows": 531,
+    "tasks": 61,
+    "no_change_pct": 9.2,
+    "located_pct": 87.2,
+    "median_items": 8,
+    "sites": {
+      "gitlab": 51,
+      "map": 153,
+      "other": 8,
+      "reddit": 78,
+      "shopping": 81,
+      "shopping_admin": 160
+    }
+  },
+  "test": {
+    "rows": 490,
+    "tasks": 62,
+    "no_change_pct": 10.2,
+    "located_pct": 90.0,
+    "median_items": 9,
+    "sites": {
+      "gitlab": 84,
+      "map": 131,
+      "other": 10,
+      "reddit": 63,
+      "shopping": 65,
+      "shopping_admin": 137
+    }
+  },
+  "train_extra": {
+    "rows": 4468,
+    "tasks": 400,
+    "no_change_pct": 3.9
+  }
+}
+
+=== h_holdout_reddit (dev) starting 20:56:57
+    /usr/local/bin/python -u run_model.py --mode train --context full --exclude_site reddit --out runs/h_holdout_reddit --skip_if_done
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+training examples: 2727  (skipped 584 with answers over 768 tokens; 527 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/682 loss 0.6539 5152 tokens/s
+epoch 1 step 40/682 loss 0.4721 5873 tokens/s
+epoch 1 step 60/682 loss 0.3971 6157 tokens/s
+epoch 1 step 80/682 loss 0.3321 6315 tokens/s
+epoch 1 step 100/682 loss 0.2889 6391 tokens/s
+epoch 1 step 120/682 loss 0.2584 6479 tokens/s
+epoch 1 step 140/682 loss 0.2905 6511 tokens/s
+epoch 1 step 160/682 loss 0.2446 6549 tokens/s
+epoch 1 step 180/682 loss 0.1989 6581 tokens/s
+epoch 1 step 200/682 loss 0.2149 6579 tokens/s
+epoch 1 step 220/682 loss 0.2284 6600 tokens/s
+epoch 1 step 240/682 loss 0.1706 6610 tokens/s
+epoch 1 step 260/682 loss 0.1918 6616 tokens/s
+epoch 1 step 280/682 loss 0.1717 6619 tokens/s
+epoch 1 step 300/682 loss 0.2164 6635 tokens/s
+epoch 1 step 320/682 loss 0.1971 6635 tokens/s
+epoch 1 step 340/682 loss 0.1622 6630 tokens/s
+epoch 2 step 360/682 loss 0.1492 6640 tokens/s
+epoch 2 step 380/682 loss 0.1656 6648 tokens/s
+epoch 2 step 400/682 loss 0.1275 6651 tokens/s
+epoch 2 step 420/682 loss 0.1355 6655 tokens/s
+epoch 2 step 440/682 loss 0.1102 6664 tokens/s
+epoch 2 step 460/682 loss 0.1233 6665 tokens/s
+epoch 2 step 480/682 loss 0.1446 6666 tokens/s
+epoch 2 step 500/682 loss 0.1427 6675 tokens/s
+epoch 2 step 520/682 loss 0.1342 6679 tokens/s
+epoch 2 step 540/682 loss 0.1183 6680 tokens/s
+epoch 2 step 560/682 loss 0.0867 6678 tokens/s
+epoch 2 step 580/682 loss 0.1196 6674 tokens/s
+epoch 2 step 600/682 loss 0.1113 6676 tokens/s
+epoch 2 step 620/682 loss 0.1180 6673 tokens/s
+epoch 2 step 640/682 loss 0.1035 6674 tokens/s
+epoch 2 step 660/682 loss 0.1317 6680 tokens/s
+epoch 2 step 680/682 loss 0.1274 6684 tokens/s
+epoch 2 step 682/682 loss 0.0572 6683 tokens/s
+  eval 16/531  2s
+  eval 96/531  80s
+  eval 176/531  135s
+  eval 256/531  184s
+  eval 336/531  270s
+  eval 416/531  367s
+  eval 496/531  386s
+  eval 531/531  417s
+SCORES {"n": 531, "exact_precision": 57.7, "exact_recall": 48.58, "exact_f1": 49.41, "id_free_precision": 65.25, "id_free_recall": 54.49, "id_free_f1": 55.42, "balanced_acc": 87.33, "recall_changing": 84.85, "recall_unchanged": 89.8, "change_detection_acc": 85.31, "n_unchanged": 49}
+=== h_holdout_reddit (dev): finished in 25.8 min
+
+=== h_holdout_map (dev) starting 21:22:44
+    /usr/local/bin/python -u run_model.py --mode train --context full --exclude_site map --out runs/h_holdout_map --skip_if_done
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+training examples: 2052  (skipped 613 with answers over 768 tokens; 584 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/514 loss 0.7327 5472 tokens/s
+epoch 1 step 40/514 loss 0.4965 6112 tokens/s
+epoch 1 step 60/514 loss 0.4024 6337 tokens/s
+epoch 1 step 80/514 loss 0.2951 6475 tokens/s
+epoch 1 step 100/514 loss 0.3004 6575 tokens/s
+epoch 1 step 120/514 loss 0.2755 6650 tokens/s
+epoch 1 step 140/514 loss 0.3218 6685 tokens/s
+epoch 1 step 160/514 loss 0.2544 6693 tokens/s
+epoch 1 step 180/514 loss 0.2443 6722 tokens/s
+epoch 1 step 200/514 loss 0.2002 6741 tokens/s
+epoch 1 step 220/514 loss 0.2197 6771 tokens/s
+epoch 1 step 240/514 loss 0.2056 6779 tokens/s
+epoch 2 step 260/514 loss 0.1975 6797 tokens/s
+epoch 2 step 280/514 loss 0.1786 6806 tokens/s
+epoch 2 step 300/514 loss 0.1580 6816 tokens/s
+epoch 2 step 320/514 loss 0.1558 6828 tokens/s
+epoch 2 step 340/514 loss 0.1706 6838 tokens/s
+epoch 2 step 360/514 loss 0.1889 6839 tokens/s
+epoch 2 step 380/514 loss 0.1292 6850 tokens/s
+epoch 2 step 400/514 loss 0.1665 6855 tokens/s
+epoch 2 step 420/514 loss 0.1168 6850 tokens/s
+epoch 2 step 440/514 loss 0.1501 6849 tokens/s
+epoch 2 step 460/514 loss 0.1548 6849 tokens/s
+epoch 2 step 480/514 loss 0.1385 6855 tokens/s
+epoch 2 step 500/514 loss 0.1254 6852 tokens/s
+epoch 2 step 514/514 loss 0.1348 6857 tokens/s
+  eval 16/531  12s
+  eval 96/531  70s
+  eval 176/531  135s
+  eval 256/531  190s
+  eval 336/531  256s
+  eval 416/531  356s
+  eval 496/531  372s
+  eval 531/531  382s
+SCORES {"n": 531, "exact_precision": 50.68, "exact_recall": 39.05, "exact_f1": 40.78, "id_free_precision": 59.96, "id_free_recall": 45.15, "id_free_f1": 47.24, "balanced_acc": 86.39, "recall_changing": 82.99, "recall_unchanged": 89.8, "change_detection_acc": 83.62, "n_unchanged": 49}
+=== h_holdout_map (dev): finished in 21.4 min
+
+=== e4_frac25 (dev) starting 21:44:10
+    /usr/local/bin/python -u run_model.py --mode train --context full --train_frac 0.25 --out runs/e4_frac25 --skip_if_done
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+training examples: 862  (skipped 174 with answers over 768 tokens; 154 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/216 loss 0.6518 5239 tokens/s
+epoch 1 step 40/216 loss 0.4206 5859 tokens/s
+epoch 1 step 60/216 loss 0.3623 6097 tokens/s
+epoch 1 step 80/216 loss 0.3691 6199 tokens/s
+epoch 1 step 100/216 loss 0.2776 6239 tokens/s
+epoch 2 step 120/216 loss 0.2686 6285 tokens/s
+epoch 2 step 140/216 loss 0.2394 6333 tokens/s
+epoch 2 step 160/216 loss 0.2164 6380 tokens/s
+epoch 2 step 180/216 loss 0.1822 6416 tokens/s
+epoch 2 step 200/216 loss 0.1984 6407 tokens/s
+epoch 2 step 216/216 loss 0.1888 6407 tokens/s
+  eval 16/531  1s
+  eval 96/531  56s
+  eval 176/531  111s
+  eval 256/531  173s
+  eval 336/531  259s
+  eval 416/531  376s
+  eval 496/531  391s
+  eval 531/531  406s
+SCORES {"n": 531, "exact_precision": 51.62, "exact_recall": 43.06, "exact_f1": 44.27, "id_free_precision": 56.61, "id_free_recall": 47.01, "id_free_f1": 48.29, "balanced_acc": 86.01, "recall_changing": 74.07, "recall_unchanged": 97.96, "change_detection_acc": 76.27, "n_unchanged": 49}
+=== e4_frac25 (dev): finished in 13.0 min
+
+=== e4_frac50 (dev) starting 21:57:08
+    /usr/local/bin/python -u run_model.py --mode train --context full --train_frac 0.5 --out runs/e4_frac50 --skip_if_done
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+training examples: 1690  (skipped 310 with answers over 768 tokens; 309 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/424 loss 0.5997 5215 tokens/s
+epoch 1 step 40/424 loss 0.4621 5798 tokens/s
+epoch 1 step 60/424 loss 0.3367 6076 tokens/s
+epoch 1 step 80/424 loss 0.3123 6191 tokens/s
+epoch 1 step 100/424 loss 0.3355 6284 tokens/s
+epoch 1 step 120/424 loss 0.3431 6347 tokens/s
+epoch 1 step 140/424 loss 0.2375 6370 tokens/s
+epoch 1 step 160/424 loss 0.2402 6395 tokens/s
+epoch 1 step 180/424 loss 0.2466 6427 tokens/s
+epoch 1 step 200/424 loss 0.1947 6452 tokens/s
+epoch 2 step 220/424 loss 0.2105 6476 tokens/s
+epoch 2 step 240/424 loss 0.1574 6490 tokens/s
+epoch 2 step 260/424 loss 0.1779 6494 tokens/s
+epoch 2 step 280/424 loss 0.1458 6500 tokens/s
+epoch 2 step 300/424 loss 0.1266 6503 tokens/s
+epoch 2 step 320/424 loss 0.1607 6512 tokens/s
+epoch 2 step 340/424 loss 0.1745 6519 tokens/s
+epoch 2 step 360/424 loss 0.1421 6523 tokens/s
+epoch 2 step 380/424 loss 0.1470 6532 tokens/s
+epoch 2 step 400/424 loss 0.1314 6534 tokens/s
+epoch 2 step 420/424 loss 0.1212 6536 tokens/s
+epoch 2 step 424/424 loss 0.3011 6539 tokens/s
+  eval 16/531  1s
+  eval 96/531  29s
+  eval 176/531  88s
+  eval 256/531  142s
+  eval 336/531  225s
+  eval 416/531  322s
+  eval 496/531  337s
+  eval 531/531  360s
+SCORES {"n": 531, "exact_precision": 57.35, "exact_recall": 47.75, "exact_f1": 49.25, "id_free_precision": 63.63, "id_free_recall": 52.49, "id_free_f1": 54.12, "balanced_acc": 86.15, "recall_changing": 78.42, "recall_unchanged": 93.88, "change_detection_acc": 79.85, "n_unchanged": 49}
+=== e4_frac50 (dev): finished in 17.7 min
+
+=== x_authors (dev) starting 22:14:51
+    /usr/local/bin/python -u run_authors_model.py --out runs/x_authors --skip_if_done
+
+
+Fetching 2 files:  50%|█████     | 1/2 [00:10<00:10, 10.82s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:27<00:00, 14.47s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:27<00:00, 13.92s/it]
+
+  eval 8/531  15s
+  eval 48/531  216s
+  eval 88/531  408s
+  eval 128/531  600s
+  eval 168/531  737s
+  eval 208/531  913s
+  eval 248/531  1012s
+  eval 288/531  1135s
+  eval 328/531  1292s
+  eval 368/531  1456s
+  eval 408/531  1626s
+  eval 448/531  1832s
+  eval 488/531  1974s
+  eval 528/531  2129s
+  eval 531/531  2136s
+SCORES {"n": 531, "exact_precision": 57.49, "exact_recall": 55.31, "exact_f1": 54.45, "id_free_precision": 68.93, "id_free_recall": 65.72, "id_free_f1": 64.78, "balanced_acc": 84.14, "recall_changing": 94.81, "recall_unchanged": 73.47, "change_detection_acc": 92.84, "n_unchanged": 49}
+=== x_authors (dev): finished in 36.4 min
+
+=== x_moredata (dev) starting 22:51:13
+    /usr/local/bin/python -u run_model.py --mode train --context full --extra_train --out runs/x_moredata --skip_if_done
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+training examples: 4162  (skipped 4079 with answers over 768 tokens; 1617 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/1042 loss 0.7593 5499 tokens/s
+epoch 1 step 40/1042 loss 0.5599 6115 tokens/s
+epoch 1 step 60/1042 loss 0.4614 6347 tokens/s
+epoch 1 step 80/1042 loss 0.3566 6453 tokens/s
+epoch 1 step 100/1042 loss 0.3609 6552 tokens/s
+epoch 1 step 120/1042 loss 0.2907 6614 tokens/s
+epoch 1 step 140/1042 loss 0.3281 6667 tokens/s
+epoch 1 step 160/1042 loss 0.2585 6704 tokens/s
+epoch 1 step 180/1042 loss 0.3005 6725 tokens/s
+epoch 1 step 200/1042 loss 0.2723 6741 tokens/s
+epoch 1 step 220/1042 loss 0.2406 6761 tokens/s
+epoch 1 step 240/1042 loss 0.2193 6788 tokens/s
+epoch 1 step 260/1042 loss 0.2067 6785 tokens/s
+epoch 1 step 280/1042 loss 0.2064 6803 tokens/s
+epoch 1 step 300/1042 loss 0.1823 6816 tokens/s
+epoch 1 step 320/1042 loss 0.2118 6827 tokens/s
+epoch 1 step 340/1042 loss 0.1731 6841 tokens/s
+epoch 1 step 360/1042 loss 0.1997 6847 tokens/s
+epoch 1 step 380/1042 loss 0.2033 6857 tokens/s
+epoch 1 step 400/1042 loss 0.1845 6862 tokens/s
+epoch 1 step 420/1042 loss 0.1487 6865 tokens/s
+epoch 1 step 440/1042 loss 0.1587 6872 tokens/s
+epoch 1 step 460/1042 loss 0.1609 6882 tokens/s
+epoch 1 step 480/1042 loss 0.1614 6886 tokens/s
+epoch 1 step 500/1042 loss 0.1594 6888 tokens/s
+epoch 1 step 520/1042 loss 0.1466 6895 tokens/s
+epoch 2 step 540/1042 loss 0.1591 6898 tokens/s
+epoch 2 step 560/1042 loss 0.1465 6900 tokens/s
+epoch 2 step 580/1042 loss 0.1272 6905 tokens/s
+epoch 2 step 600/1042 loss 0.1490 6909 tokens/s
+epoch 2 step 620/1042 loss 0.1285 6911 tokens/s
+epoch 2 step 640/1042 loss 0.1166 6909 tokens/s
+epoch 2 step 660/1042 loss 0.1306 6907 tokens/s
+epoch 2 step 680/1042 loss 0.1168 6911 tokens/s
+epoch 2 step 700/1042 loss 0.1228 6915 tokens/s
+epoch 2 step 720/1042 loss 0.1161 6914 tokens/s
+epoch 2 step 740/1042 loss 0.1168 6916 tokens/s
+epoch 2 step 760/1042 loss 0.1433 6916 tokens/s
+epoch 2 step 780/1042 loss 0.1107 6918 tokens/s
+epoch 2 step 800/1042 loss 0.1108 6919 tokens/s
+epoch 2 step 820/1042 loss 0.1218 6915 tokens/s
+epoch 2 step 840/1042 loss 0.1061 6916 tokens/s
+epoch 2 step 860/1042 loss 0.1123 6919 tokens/s
+epoch 2 step 880/1042 loss 0.0908 6921 tokens/s
+epoch 2 step 900/1042 loss 0.1194 6924 tokens/s
+epoch 2 step 920/1042 loss 0.1209 6923 tokens/s
+epoch 2 step 940/1042 loss 0.1260 6923 tokens/s
+epoch 2 step 960/1042 loss 0.1301 6926 tokens/s
+epoch 2 step 980/1042 loss 0.1190 6926 tokens/s
+epoch 2 step 1000/1042 loss 0.0965 6925 tokens/s
+epoch 2 step 1020/1042 loss 0.1119 6924 tokens/s
+epoch 2 step 1040/1042 loss 0.1228 6926 tokens/s
+epoch 2 step 1042/1042 loss 0.1176 6926 tokens/s
+  eval 16/531  6s
+  eval 96/531  54s
+  eval 176/531  105s
+  eval 256/531  176s
+  eval 336/531  258s
+  eval 416/531  347s
+  eval 496/531  371s
+  eval 531/531  381s
+SCORES {"n": 531, "exact_precision": 59.97, "exact_recall": 50.36, "exact_f1": 51.9, "id_free_precision": 69.99, "id_free_recall": 57.27, "id_free_f1": 59.11, "balanced_acc": 91.39, "recall_changing": 82.78, "recall_unchanged": 100.0, "change_detection_acc": 84.37, "n_unchanged": 49}
+=== x_moredata (dev): finished in 37.7 min
+
+=== x_rationale (dev) starting 23:28:54
+    /usr/local/bin/python -u run_model.py --mode train --context full --rationale --max_target 1280 --max_new_tokens 1280 --out runs/x_rationale --skip_if_done
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+training examples: 3360  (skipped 413 with answers over 1280 tokens; 692 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/840 loss 1.2989 5848 tokens/s
+epoch 1 step 40/840 loss 1.0122 6460 tokens/s
+epoch 1 step 60/840 loss 0.9027 6671 tokens/s
+epoch 1 step 80/840 loss 0.8876 6787 tokens/s
+epoch 1 step 100/840 loss 0.8336 6865 tokens/s
+epoch 1 step 120/840 loss 0.8287 6909 tokens/s
+epoch 1 step 140/840 loss 0.8028 6950 tokens/s
+epoch 1 step 160/840 loss 0.8001 6989 tokens/s
+epoch 1 step 180/840 loss 0.7826 7023 tokens/s
+epoch 1 step 200/840 loss 0.7601 7040 tokens/s
+epoch 1 step 220/840 loss 0.7490 7060 tokens/s
+epoch 1 step 240/840 loss 0.7241 7072 tokens/s
+epoch 1 step 260/840 loss 0.7498 7086 tokens/s
+epoch 1 step 280/840 loss 0.7545 7094 tokens/s
+epoch 1 step 300/840 loss 0.6795 7098 tokens/s
+epoch 1 step 320/840 loss 0.7041 7110 tokens/s
+epoch 1 step 340/840 loss 0.7557 7115 tokens/s
+epoch 1 step 360/840 loss 0.6993 7113 tokens/s
+epoch 1 step 380/840 loss 0.7105 7119 tokens/s
+epoch 1 step 400/840 loss 0.7119 7123 tokens/s
+epoch 1 step 420/840 loss 0.6843 7127 tokens/s
+epoch 2 step 440/840 loss 0.6271 7135 tokens/s
+epoch 2 step 460/840 loss 0.6123 7138 tokens/s
+epoch 2 step 480/840 loss 0.6131 7140 tokens/s
+epoch 2 step 500/840 loss 0.6291 7143 tokens/s
+epoch 2 step 520/840 loss 0.6490 7149 tokens/s
+epoch 2 step 540/840 loss 0.6132 7153 tokens/s
+epoch 2 step 560/840 loss 0.6116 7152 tokens/s
+epoch 2 step 580/840 loss 0.5941 7153 tokens/s
+epoch 2 step 600/840 loss 0.6073 7154 tokens/s
+epoch 2 step 620/840 loss 0.6116 7157 tokens/s
+epoch 2 step 640/840 loss 0.6575 7158 tokens/s
+epoch 2 step 660/840 loss 0.6259 7159 tokens/s
+epoch 2 step 680/840 loss 0.6166 7159 tokens/s
+epoch 2 step 700/840 loss 0.6197 7160 tokens/s
+epoch 2 step 720/840 loss 0.5821 7160 tokens/s
+epoch 2 step 740/840 loss 0.5709 7161 tokens/s
+epoch 2 step 760/840 loss 0.6021 7160 tokens/s
+epoch 2 step 780/840 loss 0.5895 7164 tokens/s
+epoch 2 step 800/840 loss 0.5933 7166 tokens/s
+epoch 2 step 820/840 loss 0.5958 7169 tokens/s
+epoch 2 step 840/840 loss 0.6081 7168 tokens/s
+  eval 16/531  17s
+  eval 96/531  199s
+  eval 176/531  340s
+  eval 256/531  442s
+  eval 336/531  599s
+  eval 416/531  719s
+  eval 496/531  886s
+  eval 531/531  966s
+SCORES {"n": 531, "exact_precision": 47.66, "exact_recall": 41.28, "exact_f1": 42.26, "id_free_precision": 59.17, "id_free_recall": 50.22, "id_free_f1": 51.45, "balanced_acc": 84.0, "recall_changing": 90.46, "recall_unchanged": 77.55, "change_detection_acc": 89.27, "n_unchanged": 49}
+=== x_rationale (dev): finished in 40.5 min
+
+=== x_authors (test) starting 00:09:22
+    /usr/local/bin/python -u run_authors_model.py --out runs/x_authors --skip_if_done --eval_split test
+
+  eval 8/490  26s
+  eval 48/490  197s
+  eval 88/490  377s
+  eval 128/490  577s
+  eval 168/490  712s
+  eval 208/490  845s
+  eval 248/490  940s
+  eval 288/490  1088s
+  eval 328/490  1256s
+  eval 368/490  1458s
+  eval 408/490  1662s
+  eval 448/490  1796s
+  eval 488/490  1942s
+  eval 490/490  1949s
+SCORES {"n": 490, "exact_precision": 59.33, "exact_recall": 55.93, "exact_f1": 55.23, "id_free_precision": 68.63, "id_free_recall": 64.07, "id_free_f1": 63.46, "balanced_acc": 76.82, "recall_changing": 93.64, "recall_unchanged": 60.0, "change_detection_acc": 90.2, "n_unchanged": 50}
+=== x_authors (test): finished in 32.7 min
+
+ALL RUNS FOR PART 2 ATTEMPTED. Now run the summary cell.
+RESULTS SUMMARY  (all numbers are percentages; dev = held-out development tasks)
+
+1. MAIN TABLE (dev)
+  run                                             n      P      R     F1  IDfree BalAcc  %capped %pagecut
+  Always 'no change'                            531   39.2   24.7   27.6   27.6   50.0    -      -  
+  0.5B LoRA, reddit held out                    531   57.7   48.6   49.4   55.4   87.3    1.3   17.5
+  0.5B LoRA, map held out                       531   50.7   39.0   40.8   47.2   86.4    1.3   17.5
+  0.5B LoRA, 25% of data                        531   51.6   43.1   44.3   48.3   86.0    2.1   17.5
+  0.5B LoRA, 50% of data                        531   57.4   47.8   49.2   54.1   86.2    1.1   17.5
+  0.5B LoRA, extra data                         531   60.0   50.4   51.9   59.1   91.4    0.8   17.5
+  0.5B LoRA, rationale first                    531   47.7   41.3   42.3   51.5   84.0    3.0   17.5
+  RLVR-World authors' model (saw these tasks)   531   57.5   55.3   54.5   64.8   84.1   11.5    0.0
+
+2. BY TARGET (can the acted-on element be found on the page?)
+  run                                           located: F1 IDfree  n | fallback: F1 IDfree  n
+  Always 'no change'                             25.8   25.8  463 |   39.9   39.9   68
+  0.5B LoRA, reddit held out                     50.8   57.7  463 |   39.9   39.9   68
+  0.5B LoRA, map held out                        40.9   48.3  463 |   39.9   39.9   68
+  0.5B LoRA, 25% of data                         44.9   49.5  463 |   39.9   39.9   68
+  0.5B LoRA, 50% of data                         50.6   56.2  463 |   40.1   40.1   68
+  0.5B LoRA, extra data                          52.9   61.2  463 |   45.1   45.1   68
+  0.5B LoRA, rationale first                     42.1   52.6  463 |   43.5   43.5   68
+  RLVR-World authors' model (saw these tasks)    54.7   66.1  463 |   52.6   55.6   68
+
+3. BY ANSWER LENGTH (long = over 768 tokens, never seen in training)
+  run                                             short: F1 IDfree  n |     long: F1 IDfree  n
+  Always 'no change'                             33.5   33.5  435 |    0.9    0.9   96
+  0.5B LoRA, reddit held out                     58.4   65.4  435 |    8.6   10.4   96
+  0.5B LoRA, map held out                        48.7   56.4  435 |    4.8    5.8   96
+  0.5B LoRA, 25% of data                         53.0   57.3  435 |    4.6    7.5   96
+  0.5B LoRA, 50% of data                         58.7   64.5  435 |    6.3    7.1   96
+  0.5B LoRA, extra data                          61.6   70.0  435 |    8.1    9.6   96
+  0.5B LoRA, rationale first                     50.1   60.4  435 |    6.7   10.7   96
+  RLVR-World authors' model (saw these tasks)    61.6   72.0  435 |   22.1   32.1   96
+
+4. WAS THE SAME ANSWER IN THE TRAINING DATA? (ids and order ignored)
+  run                                              seen: F1 IDfree  n |   unseen: F1 IDfree  n
+  Always 'no change'                             54.3   54.3  171 |   14.9   14.9  360
+  0.5B LoRA, reddit held out                     69.1   70.6  164 |   40.6   48.6  367
+  0.5B LoRA, map held out                        69.0   72.7  151 |   29.6   37.1  380
+  0.5B LoRA, 25% of data                         75.3   76.0  135 |   33.7   38.9  396
+  0.5B LoRA, 50% of data                         71.5   73.2  149 |   40.6   46.7  382
+  0.5B LoRA, extra data                          74.8   77.4  171 |   41.0   50.4  360
+  0.5B LoRA, rationale first                     59.4   64.8  171 |   34.1   45.1  360
+  RLVR-World authors' model (saw these tasks)    66.6   71.6  171 |   48.7   61.5  360
+
+5. BY WEBSITE (for held-out runs, that site was never trained on)
+  run                                          shopping: F1 IDfree  n | shopping_admin: F1 IDfree  n |   gitlab: F1 IDfree  n |   reddit: F1 IDfree  n |      map: F1 IDfree  n
+  Always 'no change'                             44.0   44.0   81 |   24.2   24.2  160 |   20.9   20.9   51 |   31.4   31.4   78 |   23.4   23.4  153
+  0.5B LoRA, reddit held out                     47.8   48.5   81 |   40.7   46.7  160 |   44.5   53.5   51 |   43.6   51.0   78 |   65.7   73.1  153
+  0.5B LoRA, map held out                        49.9   50.9   81 |   41.0   45.5  160 |   48.6   63.2   51 |   56.0   72.8   78 |   26.6   30.4  153
+  0.5B LoRA, 25% of data                         47.7   48.3   81 |   35.5   36.4  160 |   26.4   31.9   51 |   50.9   51.4   78 |   55.7   66.3  153
+  0.5B LoRA, 50% of data                         50.5   51.2   81 |   38.3   40.3  160 |   27.3   36.0   51 |   58.9   66.3   78 |   64.2   72.0  153
+  0.5B LoRA, extra data                          52.4   53.2   81 |   41.9   47.0  160 |   33.7   44.4   51 |   56.1   72.3   78 |   67.8   75.1  153
+  0.5B LoRA, rationale first                     37.9   46.3   81 |   33.4   39.5  160 |   32.9   41.7   51 |   48.9   67.5   78 |   54.6   63.1  153
+  RLVR-World authors' model (saw these tasks)    48.9   56.1   81 |   44.1   54.4  160 |   41.1   54.9   51 |   56.8   74.5   78 |   72.9   80.5  153
+
+6. BY ACTION TYPE
+  run                                             click: F1 IDfree  n |     type: F1 IDfree  n |   scroll: F1 IDfree  n |    hover: F1 IDfree  n |     goto: F1 IDfree  n |  go_back: F1 IDfree  n
+  Always 'no change'                             22.8   22.8  188 |   23.7   23.7  240 |   62.2   62.2   31 |   56.5   56.5   35 |   10.4   10.4   15 |   28.6   28.6   18
+  0.5B LoRA, reddit held out                     40.5   44.1  188 |   58.1   68.5  240 |   62.2   62.2   31 |   56.5   56.5   35 |   10.4   10.4   15 |   28.6   28.6   18
+  0.5B LoRA, map held out                        34.3   39.9  188 |   43.8   53.7  240 |   62.2   62.2   31 |   56.5   56.5   35 |   10.4   10.4   15 |   28.6   28.6   18
+  0.5B LoRA, 25% of data                         36.0   39.8  188 |   50.2   56.2  240 |   62.2   62.2   31 |   56.5   56.5   35 |   10.4   10.4   15 |   28.6   28.6   18
+  0.5B LoRA, 50% of data                         39.5   43.3  188 |   58.4   66.2  240 |   62.2   62.2   31 |   56.5   56.5   35 |   11.7   11.7   15 |   28.6   28.6   18
+  0.5B LoRA, extra data                          42.4   49.7  188 |   60.6   70.8  240 |   62.2   62.2   31 |   56.5   56.5   35 |   31.5   31.5   15 |   28.6   28.6   18
+  0.5B LoRA, rationale first                     33.5   41.2  188 |   47.9   59.7  240 |   62.2   62.2   31 |   48.2   65.3   35 |   24.8   24.8   15 |   28.6   28.6   18
+  RLVR-World authors' model (saw these tasks)    46.1   54.9  188 |   62.4   75.6  240 |   59.0   61.1   31 |   48.3   61.5   35 |   66.0   66.2   15 |   35.2   42.8   18
+
+7. BY NUMBER OF CHANGED ITEMS
+  run                                                 0: F1 IDfree  n |      1-5: F1 IDfree  n |     6-20: F1 IDfree  n |      21+: F1 IDfree  n
+  Always 'no change'                            100.0  100.0   49 |   41.4   41.4  190 |   14.3   14.3   99 |    2.4    2.4  193
+  0.5B LoRA, reddit held out                     96.0   96.0   49 |   71.7   79.0  190 |   44.5   53.4   99 |   18.1   22.9  193
+  0.5B LoRA, map held out                        96.4   96.4   49 |   67.3   79.4  190 |   26.4   31.4   99 |    7.9   11.3  193
+  0.5B LoRA, 25% of data                         99.1   99.1   49 |   69.0   71.1  190 |   33.0   41.8   99 |   11.8   16.2  193
+  0.5B LoRA, 50% of data                         97.6   97.6   49 |   76.7   83.8  190 |   40.1   48.3   99 |   14.7   16.8  193
+  0.5B LoRA, extra data                         100.0  100.0   49 |   77.8   88.7  190 |   46.1   56.3   99 |   17.1   21.0  193
+  0.5B LoRA, rationale first                     85.1   85.1   49 |   66.2   77.9  190 |   33.1   47.3   99 |   12.5   19.0  193
+  RLVR-World authors' model (saw these tasks)    80.9   80.8   49 |   75.4   86.3  190 |   48.4   59.8   99 |   30.2   42.1  193
+
+9. TRAINING DETAILS
+  run                                          train skipLong pagecut oom trainMin  tok/s evalMin  GPU
+  0.5B LoRA, reddit held out                    2727   584   527    0    18.1   6683    7.1  NVIDIA A10G
+  0.5B LoRA, map held out                       2052   613   584    0    14.4   6857    6.5  NVIDIA A10G
+  0.5B LoRA, 25% of data                         862   174   154    0     5.8   6407    6.9  NVIDIA A10G
+  0.5B LoRA, 50% of data                        1690   310   309    0    11.2   6539    6.1  NVIDIA A10G
+  0.5B LoRA, extra data                         4162  4079  1617    0    29.6   6926    6.5  NVIDIA A10G
+  0.5B LoRA, rationale first                    3360   413   692    0    23.6   7168   16.2  NVIDIA A10G
+
+Saved: runs/summary.txt, runs/summary.json, runs/examples_for_paper.json, runs/errors_to_label.txt
+[2026-12-17 00:42:03Z] job ended with exit code 0

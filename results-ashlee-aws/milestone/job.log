@@ -1,0 +1,132 @@
+[2026-12-16 21:14:01Z] job milestone on GPU 0: NVIDIA A10G (UUID: GPU-492acf5c-f96d-f023-9853-385a44822485)
+torch 2.7.1+cu128 cuda True
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+wrote metrics.py
+wrote wm_common.py
+wrote prepare_data.py
+wrote baseline_nochange.py
+wrote run_model.py
+[2026-12-16 21:14:16Z] 0 earlier runs restored by SageMaker
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+{
+  "rows_released": 6410,
+  "unparsed": 0,
+  "dropped_error_messages": 632,
+  "dropped_duplicates": 984,
+  "rows_clean": 4794,
+  "tasks": 615,
+  "train": {
+    "rows": 3773,
+    "tasks": 492,
+    "no_change_pct": 10.5,
+    "located_pct": 89.4,
+    "median_items": 9
+  },
+  "dev": {
+    "rows": 531,
+    "tasks": 61,
+    "no_change_pct": 9.2,
+    "located_pct": 87.2,
+    "median_items": 8
+  },
+  "test": {
+    "rows": 490,
+    "tasks": 62,
+    "no_change_pct": 10.2,
+    "located_pct": 90.0,
+    "median_items": 9
+  }
+}
+dev {"n": 531, "exact_precision": 39.23, "exact_recall": 24.71, "exact_f1": 27.6, "id_free_precision": 39.23, "id_free_recall": 24.71, "id_free_f1": 27.6, "change_detection_acc": 9.23}
+test {"n": 490, "exact_precision": 40.14, "exact_recall": 26.14, "exact_f1": 28.62, "id_free_precision": 40.14, "id_free_recall": 26.14, "id_free_f1": 28.62, "change_detection_acc": 10.2}
+[2026-12-16 21:14:19Z] starting zeroshot
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 195/290 [00:00<00:00, 1933.64it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2031.30it/s]
+  eval 8/200  14s
+  eval 48/200  28s
+  eval 88/200  47s
+  eval 128/200  92s
+  eval 168/200  152s
+SCORES {"n": 200, "exact_precision": 3.18, "exact_recall": 2.84, "exact_f1": 2.27, "id_free_precision": 3.42, "id_free_recall": 2.94, "id_free_f1": 2.39, "change_detection_acc": 22.5}
+[2026-12-16 21:17:48Z] starting twoshot
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 229/290 [00:00<00:00, 2272.54it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2249.00it/s]
+  eval 8/200  15s
+  eval 48/200  27s
+  eval 88/200  52s
+  eval 128/200  76s
+  eval 168/200  125s
+SCORES {"n": 200, "exact_precision": 22.12, "exact_recall": 14.65, "exact_f1": 15.62, "id_free_precision": 25.55, "id_free_recall": 16.66, "id_free_f1": 17.74, "change_detection_acc": 90.5}
+[2026-12-16 21:20:15Z] starting e1_full
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 230/290 [00:00<00:00, 2273.46it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2285.51it/s]
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+training examples: 3129  (skipped 644 with answers over 768 tokens)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  57%|█████▋    | 12/21 [00:00<00:00, 114.44it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 146.56it/s]
+epoch 1 step 20/784 loss 0.2791 5060 tokens/s
+epoch 1 step 40/784 loss 1.3397 5722 tokens/s
+epoch 1 step 60/784 loss 0.7134 5984 tokens/s
+epoch 1 step 80/784 loss 0.1732 6145 tokens/s
+epoch 1 step 100/784 loss 0.0348 6206 tokens/s
+epoch 1 step 120/784 loss 0.0474 6252 tokens/s
+epoch 1 step 140/784 loss 0.6464 6306 tokens/s
+epoch 1 step 160/784 loss 0.0159 6360 tokens/s
+epoch 1 step 180/784 loss 0.4432 6390 tokens/s
+epoch 1 step 200/784 loss 0.0186 6413 tokens/s
+epoch 1 step 220/784 loss 0.0487 6428 tokens/s
+epoch 1 step 240/784 loss 0.5069 6442 tokens/s
+epoch 1 step 260/784 loss 0.1720 6458 tokens/s
+epoch 1 step 280/784 loss 0.0137 6476 tokens/s
+epoch 1 step 300/784 loss 0.0319 6491 tokens/s
+epoch 1 step 320/784 loss 0.0049 6498 tokens/s
+epoch 1 step 340/784 loss 0.0060 6509 tokens/s
+epoch 1 step 360/784 loss 0.0779 6516 tokens/s
+epoch 1 step 380/784 loss 0.0425 6526 tokens/s
+epoch 2 step 400/784 loss 0.0847 6527 tokens/s
+epoch 2 step 420/784 loss 0.0295 6534 tokens/s
+epoch 2 step 440/784 loss 0.0008 6549 tokens/s
+epoch 2 step 460/784 loss 0.2644 6550 tokens/s
+epoch 2 step 480/784 loss 0.3167 6555 tokens/s
+epoch 2 step 500/784 loss 0.4188 6555 tokens/s
+epoch 2 step 520/784 loss 0.5018 6560 tokens/s
+epoch 2 step 540/784 loss 0.0211 6564 tokens/s
+epoch 2 step 560/784 loss 0.0032 6557 tokens/s
+epoch 2 step 580/784 loss 0.0529 6565 tokens/s
+epoch 2 step 600/784 loss 0.1643 6563 tokens/s
+epoch 2 step 620/784 loss 0.0077 6567 tokens/s
+epoch 2 step 640/784 loss 0.0129 6569 tokens/s
+epoch 2 step 660/784 loss 0.2189 6570 tokens/s
+epoch 2 step 680/784 loss 0.9016 6568 tokens/s
+epoch 2 step 700/784 loss 0.0221 6571 tokens/s
+epoch 2 step 720/784 loss 0.0055 6573 tokens/s
+epoch 2 step 740/784 loss 0.0010 6574 tokens/s
+epoch 2 step 760/784 loss 0.4683 6576 tokens/s
+epoch 2 step 780/784 loss 0.0015 6576 tokens/s
+epoch 2 step 784/784 loss 0.0010 6574 tokens/s
+  eval 8/200  19s
+  eval 48/200  111s
+  eval 88/200  212s
+  eval 128/200  305s
+  eval 168/200  393s
+SCORES {"n": 200, "exact_precision": 57.86, "exact_recall": 47.45, "exact_f1": 49.32, "id_free_precision": 68.94, "id_free_recall": 56.28, "id_free_f1": 58.16, "change_detection_acc": 83.0}
+runs/e1_full/metrics.json
+   scores {'n': 200, 'exact_precision': 57.86, 'exact_recall': 47.45, 'exact_f1': 49.32, 'id_free_precision': 68.94, 'id_free_recall': 56.28, 'id_free_f1': 58.16, 'change_detection_acc': 83.0}
+   scores_located {'n': 177, 'exact_precision': 58.47, 'exact_recall': 48.69, 'exact_f1': 50.49, 'id_free_precision': 70.95, 'id_free_recall': 58.64, 'id_free_f1': 60.45, 'change_detection_acc': 87.57}
+   scores_fallback {'n': 23, 'exact_precision': 53.14, 'exact_recall': 37.9, 'exact_f1': 40.33, 'id_free_precision': 53.43, 'id_free_recall': 38.07, 'id_free_f1': 40.55, 'change_detection_acc': 47.83}
+runs/twoshot/metrics.json
+   scores {'n': 200, 'exact_precision': 22.12, 'exact_recall': 14.65, 'exact_f1': 15.62, 'id_free_precision': 25.55, 'id_free_recall': 16.66, 'id_free_f1': 17.74, 'change_detection_acc': 90.5}
+   scores_located {'n': 177, 'exact_precision': 21.19, 'exact_recall': 13.53, 'exact_f1': 14.88, 'id_free_precision': 25.07, 'id_free_recall': 15.8, 'id_free_f1': 17.28, 'change_detection_acc': 96.05}
+   scores_fallback {'n': 23, 'exact_precision': 29.3, 'exact_recall': 23.29, 'exact_f1': 21.26, 'id_free_precision': 29.27, 'id_free_recall': 23.29, 'id_free_f1': 21.26, 'change_detection_acc': 47.83}
+runs/zeroshot/metrics.json
+   scores {'n': 200, 'exact_precision': 3.18, 'exact_recall': 2.84, 'exact_f1': 2.27, 'id_free_precision': 3.42, 'id_free_recall': 2.94, 'id_free_f1': 2.39, 'change_detection_acc': 22.5}
+   scores_located {'n': 177, 'exact_precision': 2.6, 'exact_recall': 2.23, 'exact_f1': 1.87, 'id_free_precision': 2.85, 'id_free_recall': 2.33, 'id_free_f1': 1.99, 'change_detection_acc': 20.9}
+   scores_fallback {'n': 23, 'exact_precision': 7.68, 'exact_recall': 7.54, 'exact_f1': 5.36, 'id_free_precision': 7.83, 'id_free_recall': 7.64, 'id_free_f1': 5.48, 'change_detection_acc': 34.78}
+[2026-12-16 21:49:12Z] job ended with exit code 0

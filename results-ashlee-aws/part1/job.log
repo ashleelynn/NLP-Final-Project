@@ -1,0 +1,712 @@
+[2026-12-16 20:56:37Z] job part1 on GPU 0: NVIDIA A10G (UUID: GPU-76bd75f6-3064-68de-4346-bd2a1edc9235)
+torch 2.7.1+cu128 cuda True
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+wrote metrics.py
+wrote wm_common.py
+wrote prepare_data.py
+wrote run_model.py
+wrote run_authors_model.py
+wrote run_all.py
+wrote summarize.py
+wrote backup.py
+[2026-12-16 20:56:52Z] 0 earlier runs restored by SageMaker
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+  "rows_released": 6410,
+  "unparsed": 0,
+  "dropped_error_messages": 632,
+  "dropped_duplicates": 984,
+  "rows_clean": 4794,
+  "tasks": 615,
+  "train": {
+    "rows": 3773,
+    "tasks": 492,
+    "no_change_pct": 10.5,
+    "located_pct": 89.4,
+    "median_items": 9,
+    "sites": {
+      "gitlab": 670,
+      "map": 1108,
+      "other": 63,
+      "reddit": 462,
+      "shopping": 452,
+      "shopping_admin": 1018
+    }
+  },
+  "dev": {
+    "rows": 531,
+    "tasks": 61,
+    "no_change_pct": 9.2,
+    "located_pct": 87.2,
+    "median_items": 8,
+    "sites": {
+      "gitlab": 51,
+      "map": 153,
+      "other": 8,
+      "reddit": 78,
+      "shopping": 81,
+      "shopping_admin": 160
+    }
+  },
+  "test": {
+    "rows": 490,
+    "tasks": 62,
+    "no_change_pct": 10.2,
+    "located_pct": 90.0,
+    "median_items": 9,
+    "sites": {
+      "gitlab": 84,
+      "map": 131,
+      "other": 10,
+      "reddit": 63,
+      "shopping": 65,
+      "shopping_admin": 137
+    }
+  }
+}
+
+=== b_zeroshot (dev) starting 20:56:57
+    /usr/local/bin/python -u run_model.py --mode zeroshot --out runs/b_zeroshot --skip_if_done
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+
+  eval 16/531  21s
+  eval 96/531  125s
+  eval 176/531  202s
+  eval 256/531  307s
+  eval 336/531  392s
+  eval 416/531  498s
+  eval 496/531  566s
+  eval 531/531  599s
+SCORES {"n": 531, "exact_precision": 2.69, "exact_recall": 2.26, "exact_f1": 1.86, "id_free_precision": 2.75, "id_free_recall": 2.35, "id_free_f1": 1.88, "balanced_acc": 54.3, "recall_changing": 14.73, "recall_unchanged": 93.88, "change_detection_acc": 22.03, "n_unchanged": 49}
+=== b_zeroshot (dev): finished in 10.6 min
+
+=== b_twoshot (dev) starting 21:07:31
+    /usr/local/bin/python -u run_model.py --mode zeroshot --shots 2 --out runs/b_twoshot --skip_if_done
+
+  eval 16/531  5s
+  eval 96/531  21s
+  eval 176/531  65s
+  eval 256/531  133s
+  eval 336/531  219s
+  eval 416/531  312s
+  eval 496/531  426s
+  eval 531/531  475s
+SCORES {"n": 531, "exact_precision": 19.33, "exact_recall": 13.73, "exact_f1": 14.58, "id_free_precision": 22.02, "id_free_recall": 15.2, "id_free_f1": 16.13, "balanced_acc": 53.01, "recall_changing": 93.78, "recall_unchanged": 12.24, "change_detection_acc": 86.25, "n_unchanged": 49}
+=== b_twoshot (dev): finished in 8.1 min
+
+=== e1_full (dev) starting 21:15:36
+    /usr/local/bin/python -u run_model.py --mode train --context full --extend_budget 4096 --out runs/e1_full --skip_if_done
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+training examples: 3129  (skipped 644 with answers over 768 tokens; 584 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/784 loss 0.7486 4763 tokens/s
+epoch 1 step 40/784 loss 0.5177 5514 tokens/s
+epoch 1 step 60/784 loss 0.4175 5817 tokens/s
+epoch 1 step 80/784 loss 0.3446 5994 tokens/s
+epoch 1 step 100/784 loss 0.2601 6072 tokens/s
+epoch 1 step 120/784 loss 0.2510 6129 tokens/s
+epoch 1 step 140/784 loss 0.2697 6185 tokens/s
+epoch 1 step 160/784 loss 0.3050 6241 tokens/s
+epoch 1 step 180/784 loss 0.2360 6277 tokens/s
+epoch 1 step 200/784 loss 0.2395 6307 tokens/s
+epoch 1 step 220/784 loss 0.1816 6328 tokens/s
+epoch 1 step 240/784 loss 0.1792 6346 tokens/s
+epoch 1 step 260/784 loss 0.1501 6366 tokens/s
+epoch 1 step 280/784 loss 0.2123 6388 tokens/s
+epoch 1 step 300/784 loss 0.1901 6404 tokens/s
+epoch 1 step 320/784 loss 0.1779 6413 tokens/s
+epoch 1 step 340/784 loss 0.1831 6423 tokens/s
+epoch 1 step 360/784 loss 0.1656 6430 tokens/s
+epoch 1 step 380/784 loss 0.1362 6439 tokens/s
+epoch 2 step 400/784 loss 0.1518 6438 tokens/s
+epoch 2 step 420/784 loss 0.1346 6444 tokens/s
+epoch 2 step 440/784 loss 0.1256 6459 tokens/s
+epoch 2 step 460/784 loss 0.1075 6461 tokens/s
+epoch 2 step 480/784 loss 0.1175 6467 tokens/s
+epoch 2 step 500/784 loss 0.1391 6466 tokens/s
+epoch 2 step 520/784 loss 0.1349 6471 tokens/s
+epoch 2 step 540/784 loss 0.1432 6474 tokens/s
+epoch 2 step 560/784 loss 0.1168 6468 tokens/s
+epoch 2 step 580/784 loss 0.1399 6476 tokens/s
+epoch 2 step 600/784 loss 0.1341 6473 tokens/s
+epoch 2 step 620/784 loss 0.1074 6479 tokens/s
+epoch 2 step 640/784 loss 0.1238 6482 tokens/s
+epoch 2 step 660/784 loss 0.0951 6483 tokens/s
+epoch 2 step 680/784 loss 0.1276 6484 tokens/s
+epoch 2 step 700/784 loss 0.1247 6488 tokens/s
+epoch 2 step 720/784 loss 0.0989 6492 tokens/s
+epoch 2 step 740/784 loss 0.1018 6494 tokens/s
+epoch 2 step 760/784 loss 0.1045 6497 tokens/s
+epoch 2 step 780/784 loss 0.1139 6497 tokens/s
+epoch 2 step 784/784 loss 0.0958 6495 tokens/s
+  eval 16/531  12s
+  eval 96/531  88s
+  eval 176/531  164s
+  eval 256/531  238s
+  eval 336/531  314s
+  eval 416/531  409s
+  eval 496/531  440s
+  eval 531/531  449s
+re-decoding 3 answers that hit the 768-token cap with a 4096-token cap
+  extended 3/3  136s
+SCORES {"n": 531, "exact_precision": 60.34, "exact_recall": 50.09, "exact_f1": 51.88, "id_free_precision": 70.07, "id_free_recall": 57.47, "id_free_f1": 59.55, "balanced_acc": 91.91, "recall_changing": 83.82, "recall_unchanged": 100.0, "change_detection_acc": 85.31, "n_unchanged": 49}
+=== e1_full (dev): finished in 31.3 min
+
+=== e2_window25 (dev) starting 21:46:55
+    /usr/local/bin/python -u run_model.py --mode train --context window25 --out runs/e2_window25 --skip_if_done
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+training examples: 3129  (skipped 644 with answers over 768 tokens; 0 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/784 loss 0.7581 4527 tokens/s
+epoch 1 step 40/784 loss 0.5446 5020 tokens/s
+epoch 1 step 60/784 loss 0.4436 5249 tokens/s
+epoch 1 step 80/784 loss 0.3537 5386 tokens/s
+epoch 1 step 100/784 loss 0.2728 5443 tokens/s
+epoch 1 step 120/784 loss 0.2578 5477 tokens/s
+epoch 1 step 140/784 loss 0.2856 5528 tokens/s
+epoch 1 step 160/784 loss 0.3173 5565 tokens/s
+epoch 1 step 180/784 loss 0.2433 5605 tokens/s
+epoch 1 step 200/784 loss 0.2443 5627 tokens/s
+epoch 1 step 220/784 loss 0.1830 5647 tokens/s
+epoch 1 step 240/784 loss 0.1917 5653 tokens/s
+epoch 1 step 260/784 loss 0.1536 5668 tokens/s
+epoch 1 step 280/784 loss 0.2237 5694 tokens/s
+epoch 1 step 300/784 loss 0.1949 5714 tokens/s
+epoch 1 step 320/784 loss 0.1839 5717 tokens/s
+epoch 1 step 340/784 loss 0.1849 5726 tokens/s
+epoch 1 step 360/784 loss 0.1748 5726 tokens/s
+epoch 1 step 380/784 loss 0.1412 5731 tokens/s
+epoch 2 step 400/784 loss 0.1706 5725 tokens/s
+epoch 2 step 420/784 loss 0.1414 5726 tokens/s
+epoch 2 step 440/784 loss 0.1302 5736 tokens/s
+epoch 2 step 460/784 loss 0.1207 5740 tokens/s
+epoch 2 step 480/784 loss 0.1226 5741 tokens/s
+epoch 2 step 500/784 loss 0.1412 5742 tokens/s
+epoch 2 step 520/784 loss 0.1296 5744 tokens/s
+epoch 2 step 540/784 loss 0.1503 5748 tokens/s
+epoch 2 step 560/784 loss 0.1216 5745 tokens/s
+epoch 2 step 580/784 loss 0.1457 5752 tokens/s
+epoch 2 step 600/784 loss 0.1402 5752 tokens/s
+epoch 2 step 620/784 loss 0.1144 5755 tokens/s
+epoch 2 step 640/784 loss 0.1291 5759 tokens/s
+epoch 2 step 660/784 loss 0.0998 5760 tokens/s
+epoch 2 step 680/784 loss 0.1344 5761 tokens/s
+epoch 2 step 700/784 loss 0.1272 5765 tokens/s
+epoch 2 step 720/784 loss 0.1057 5769 tokens/s
+epoch 2 step 740/784 loss 0.1072 5770 tokens/s
+epoch 2 step 760/784 loss 0.1063 5771 tokens/s
+epoch 2 step 780/784 loss 0.1177 5773 tokens/s
+epoch 2 step 784/784 loss 0.1041 5772 tokens/s
+  eval 16/531  1s
+  eval 96/531  70s
+  eval 176/531  127s
+  eval 256/531  175s
+  eval 336/531  252s
+  eval 416/531  339s
+  eval 496/531  374s
+  eval 531/531  383s
+SCORES {"n": 531, "exact_precision": 60.55, "exact_recall": 50.52, "exact_f1": 52.21, "id_free_precision": 69.09, "id_free_recall": 56.75, "id_free_f1": 58.68, "balanced_acc": 89.21, "recall_changing": 78.42, "recall_unchanged": 100.0, "change_detection_acc": 80.41, "n_unchanged": 49}
+=== e2_window25 (dev): finished in 25.4 min
+
+=== e2_window5 (dev) starting 22:12:17
+    /usr/local/bin/python -u run_model.py --mode train --context window5 --out runs/e2_window5 --skip_if_done
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+training examples: 3129  (skipped 644 with answers over 768 tokens; 0 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/784 loss 1.0051 2539 tokens/s
+epoch 1 step 40/784 loss 0.6416 2752 tokens/s
+epoch 1 step 60/784 loss 0.5621 2875 tokens/s
+epoch 1 step 80/784 loss 0.4318 2918 tokens/s
+epoch 1 step 100/784 loss 0.3378 2937 tokens/s
+epoch 1 step 120/784 loss 0.3133 2951 tokens/s
+epoch 1 step 140/784 loss 0.3412 2980 tokens/s
+epoch 1 step 160/784 loss 0.3548 3003 tokens/s
+epoch 1 step 180/784 loss 0.2909 3026 tokens/s
+epoch 1 step 200/784 loss 0.2915 3035 tokens/s
+epoch 1 step 220/784 loss 0.2281 3044 tokens/s
+epoch 1 step 240/784 loss 0.2139 3041 tokens/s
+epoch 1 step 260/784 loss 0.2011 3043 tokens/s
+epoch 1 step 280/784 loss 0.2748 3068 tokens/s
+epoch 1 step 300/784 loss 0.2328 3081 tokens/s
+epoch 1 step 320/784 loss 0.2032 3074 tokens/s
+epoch 1 step 340/784 loss 0.2189 3082 tokens/s
+epoch 1 step 360/784 loss 0.2023 3080 tokens/s
+epoch 1 step 380/784 loss 0.1795 3078 tokens/s
+epoch 2 step 400/784 loss 0.1944 3067 tokens/s
+epoch 2 step 420/784 loss 0.1639 3066 tokens/s
+epoch 2 step 440/784 loss 0.1639 3068 tokens/s
+epoch 2 step 460/784 loss 0.1437 3071 tokens/s
+epoch 2 step 480/784 loss 0.1387 3070 tokens/s
+epoch 2 step 500/784 loss 0.1656 3072 tokens/s
+epoch 2 step 520/784 loss 0.1572 3070 tokens/s
+epoch 2 step 540/784 loss 0.1765 3073 tokens/s
+epoch 2 step 560/784 loss 0.1562 3073 tokens/s
+epoch 2 step 580/784 loss 0.1734 3079 tokens/s
+epoch 2 step 600/784 loss 0.1643 3080 tokens/s
+epoch 2 step 620/784 loss 0.1398 3081 tokens/s
+epoch 2 step 640/784 loss 0.1503 3085 tokens/s
+epoch 2 step 660/784 loss 0.1195 3086 tokens/s
+epoch 2 step 680/784 loss 0.1428 3087 tokens/s
+epoch 2 step 700/784 loss 0.1429 3090 tokens/s
+epoch 2 step 720/784 loss 0.1264 3091 tokens/s
+epoch 2 step 740/784 loss 0.1397 3091 tokens/s
+epoch 2 step 760/784 loss 0.1329 3091 tokens/s
+epoch 2 step 780/784 loss 0.1435 3094 tokens/s
+epoch 2 step 784/784 loss 0.1304 3093 tokens/s
+  eval 16/531  4s
+  eval 96/531  69s
+  eval 176/531  119s
+  eval 256/531  199s
+  eval 336/531  292s
+  eval 416/531  367s
+  eval 496/531  393s
+  eval 531/531  408s
+SCORES {"n": 531, "exact_precision": 57.27, "exact_recall": 48.21, "exact_f1": 49.69, "id_free_precision": 68.11, "id_free_recall": 56.55, "id_free_f1": 58.35, "balanced_acc": 89.21, "recall_changing": 78.42, "recall_unchanged": 100.0, "change_detection_acc": 80.41, "n_unchanged": 49}
+=== e2_window5 (dev): finished in 25.4 min
+
+=== e2_none (dev) starting 22:37:41
+    /usr/local/bin/python -u run_model.py --mode train --context none --out runs/e2_none --skip_if_done
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+training examples: 3129  (skipped 644 with answers over 768 tokens; 0 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/784 loss 1.4422 1794 tokens/s
+epoch 1 step 40/784 loss 0.8634 1900 tokens/s
+epoch 1 step 60/784 loss 0.6924 1974 tokens/s
+epoch 1 step 80/784 loss 0.5797 1993 tokens/s
+epoch 1 step 100/784 loss 0.4871 1998 tokens/s
+epoch 1 step 120/784 loss 0.4072 2007 tokens/s
+epoch 1 step 140/784 loss 0.4307 2029 tokens/s
+epoch 1 step 160/784 loss 0.4473 2044 tokens/s
+epoch 1 step 180/784 loss 0.3824 2058 tokens/s
+epoch 1 step 200/784 loss 0.3706 2068 tokens/s
+epoch 1 step 220/784 loss 0.3161 2071 tokens/s
+epoch 1 step 240/784 loss 0.2608 2063 tokens/s
+epoch 1 step 260/784 loss 0.2721 2064 tokens/s
+epoch 1 step 280/784 loss 0.3311 2086 tokens/s
+epoch 1 step 300/784 loss 0.3109 2097 tokens/s
+epoch 1 step 320/784 loss 0.2864 2088 tokens/s
+epoch 1 step 340/784 loss 0.2933 2095 tokens/s
+epoch 1 step 360/784 loss 0.2551 2093 tokens/s
+epoch 1 step 380/784 loss 0.2427 2090 tokens/s
+epoch 2 step 400/784 loss 0.2334 2079 tokens/s
+epoch 2 step 420/784 loss 0.2098 2078 tokens/s
+epoch 2 step 440/784 loss 0.2071 2079 tokens/s
+epoch 2 step 460/784 loss 0.1861 2082 tokens/s
+epoch 2 step 480/784 loss 0.1880 2081 tokens/s
+epoch 2 step 500/784 loss 0.2161 2083 tokens/s
+epoch 2 step 520/784 loss 0.2001 2080 tokens/s
+epoch 2 step 540/784 loss 0.2203 2085 tokens/s
+epoch 2 step 560/784 loss 0.2043 2084 tokens/s
+epoch 2 step 580/784 loss 0.2154 2089 tokens/s
+epoch 2 step 600/784 loss 0.2046 2089 tokens/s
+epoch 2 step 620/784 loss 0.1822 2090 tokens/s
+epoch 2 step 640/784 loss 0.1990 2094 tokens/s
+epoch 2 step 660/784 loss 0.1626 2095 tokens/s
+epoch 2 step 680/784 loss 0.1833 2094 tokens/s
+epoch 2 step 700/784 loss 0.1849 2097 tokens/s
+epoch 2 step 720/784 loss 0.1604 2098 tokens/s
+epoch 2 step 740/784 loss 0.1779 2097 tokens/s
+epoch 2 step 760/784 loss 0.1704 2096 tokens/s
+epoch 2 step 780/784 loss 0.1847 2098 tokens/s
+epoch 2 step 784/784 loss 0.1638 2097 tokens/s
+  eval 16/531  11s
+  eval 96/531  41s
+  eval 176/531  117s
+  eval 256/531  171s
+  eval 336/531  228s
+  eval 416/531  285s
+  eval 496/531  305s
+  eval 531/531  316s
+SCORES {"n": 531, "exact_precision": 40.35, "exact_recall": 34.67, "exact_f1": 35.23, "id_free_precision": 60.45, "id_free_recall": 50.03, "id_free_f1": 51.27, "balanced_acc": 83.9, "recall_changing": 90.25, "recall_unchanged": 77.55, "change_detection_acc": 89.08, "n_unchanged": 49}
+=== e2_none (dev): finished in 23.7 min
+
+best window on dev: window25 (window25 F1 52.21, window5 F1 49.69)
+
+=== e3_big_window25 (dev) starting 23:01:25
+    /usr/local/bin/python -u run_model.py --mode train --context window25 --model Qwen/Qwen2.5-1.5B-Instruct --grad_ckpt --eval_bs 8 --out runs/e3_big_window25 --skip_if_done
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+
+trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
+training examples: 3129  (skipped 644 with answers over 768 tokens; 0 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/784 loss 0.6736 2010 tokens/s
+epoch 1 step 40/784 loss 0.4876 2133 tokens/s
+epoch 1 step 60/784 loss 0.4027 2179 tokens/s
+epoch 1 step 80/784 loss 0.3167 2208 tokens/s
+epoch 1 step 100/784 loss 0.2548 2223 tokens/s
+epoch 1 step 120/784 loss 0.2300 2233 tokens/s
+epoch 1 step 140/784 loss 0.2593 2243 tokens/s
+epoch 1 step 160/784 loss 0.2953 2250 tokens/s
+epoch 1 step 180/784 loss 0.2255 2257 tokens/s
+epoch 1 step 200/784 loss 0.2269 2261 tokens/s
+epoch 1 step 220/784 loss 0.1639 2264 tokens/s
+epoch 1 step 240/784 loss 0.1723 2266 tokens/s
+epoch 1 step 260/784 loss 0.1382 2269 tokens/s
+epoch 1 step 280/784 loss 0.2046 2273 tokens/s
+epoch 1 step 300/784 loss 0.1713 2276 tokens/s
+epoch 1 step 320/784 loss 0.1650 2277 tokens/s
+epoch 1 step 340/784 loss 0.1657 2278 tokens/s
+epoch 1 step 360/784 loss 0.1614 2277 tokens/s
+epoch 1 step 380/784 loss 0.1305 2278 tokens/s
+epoch 2 step 400/784 loss 0.1522 2278 tokens/s
+epoch 2 step 420/784 loss 0.1245 2278 tokens/s
+epoch 2 step 440/784 loss 0.1195 2279 tokens/s
+epoch 2 step 460/784 loss 0.1108 2281 tokens/s
+epoch 2 step 480/784 loss 0.1132 2281 tokens/s
+epoch 2 step 500/784 loss 0.1235 2280 tokens/s
+epoch 2 step 520/784 loss 0.1170 2281 tokens/s
+epoch 2 step 540/784 loss 0.1346 2281 tokens/s
+epoch 2 step 560/784 loss 0.1064 2281 tokens/s
+epoch 2 step 580/784 loss 0.1349 2282 tokens/s
+epoch 2 step 600/784 loss 0.1290 2282 tokens/s
+epoch 2 step 620/784 loss 0.1005 2283 tokens/s
+epoch 2 step 640/784 loss 0.1152 2284 tokens/s
+epoch 2 step 660/784 loss 0.0892 2284 tokens/s
+epoch 2 step 680/784 loss 0.1160 2284 tokens/s
+epoch 2 step 700/784 loss 0.1165 2285 tokens/s
+epoch 2 step 720/784 loss 0.0986 2285 tokens/s
+epoch 2 step 740/784 loss 0.0948 2286 tokens/s
+epoch 2 step 760/784 loss 0.0983 2286 tokens/s
+epoch 2 step 780/784 loss 0.1094 2286 tokens/s
+epoch 2 step 784/784 loss 0.0902 2285 tokens/s
+  eval 8/531  6s
+  eval 48/531  57s
+  eval 88/531  143s
+  eval 128/531  191s
+  eval 168/531  266s
+  eval 208/531  359s
+  eval 248/531  437s
+  eval 288/531  481s
+  eval 328/531  566s
+  eval 368/531  653s
+  eval 408/531  767s
+  eval 448/531  821s
+  eval 488/531  831s
+  eval 528/531  845s
+  eval 531/531  847s
+SCORES {"n": 531, "exact_precision": 61.25, "exact_recall": 51.57, "exact_f1": 53.15, "id_free_precision": 70.07, "id_free_recall": 58.45, "id_free_f1": 60.16, "balanced_acc": 91.93, "recall_changing": 85.89, "recall_unchanged": 97.96, "change_detection_acc": 87.01, "n_unchanged": 49}
+=== e3_big_window25 (dev): finished in 61.6 min
+
+=== b_zeroshot (test) starting 00:03:01
+    /usr/local/bin/python -u run_model.py --mode zeroshot --out runs/b_zeroshot --skip_if_done --eval_split test
+
+  eval 16/490  21s
+  eval 96/490  59s
+  eval 176/490  137s
+  eval 256/490  230s
+  eval 336/490  299s
+  eval 416/490  387s
+  eval 490/490  458s
+SCORES {"n": 490, "exact_precision": 4.46, "exact_recall": 2.42, "exact_f1": 2.65, "id_free_precision": 4.69, "id_free_recall": 2.83, "id_free_f1": 2.81, "balanced_acc": 56.66, "recall_changing": 19.32, "recall_unchanged": 94.0, "change_detection_acc": 26.94, "n_unchanged": 50}
+=== b_zeroshot (test): finished in 7.8 min
+
+=== b_twoshot (test) starting 00:10:50
+    /usr/local/bin/python -u run_model.py --mode zeroshot --shots 2 --out runs/b_twoshot --skip_if_done --eval_split test
+
+  eval 16/490  2s
+  eval 96/490  60s
+  eval 176/490  164s
+  eval 256/490  255s
+  eval 336/490  318s
+  eval 416/490  429s
+  eval 490/490  525s
+SCORES {"n": 490, "exact_precision": 20.11, "exact_recall": 16.16, "exact_f1": 16.33, "id_free_precision": 23.28, "id_free_recall": 18.22, "id_free_f1": 18.22, "balanced_acc": 55.84, "recall_changing": 95.68, "recall_unchanged": 16.0, "change_detection_acc": 87.55, "n_unchanged": 50}
+=== b_twoshot (test): finished in 8.9 min
+
+=== e1_full (test) starting 00:19:44
+    /usr/local/bin/python -u run_model.py --mode eval_adapter --adapter runs/e1_full/adapter --context full --out runs/e1_full --skip_if_done --eval_split test
+
+  eval 16/490  3s
+  eval 96/490  60s
+  eval 176/490  132s
+  eval 256/490  196s
+  eval 336/490  264s
+  eval 416/490  318s
+  eval 490/490  333s
+SCORES {"n": 490, "exact_precision": 62.67, "exact_recall": 53.04, "exact_f1": 54.34, "id_free_precision": 70.52, "id_free_recall": 59.29, "id_free_f1": 60.75, "balanced_acc": 92.77, "recall_changing": 89.55, "recall_unchanged": 96.0, "change_detection_acc": 90.2, "n_unchanged": 50}
+=== e1_full (test): finished in 5.8 min
+
+=== e2_window25 (test) starting 00:25:30
+    /usr/local/bin/python -u run_model.py --mode eval_adapter --adapter runs/e2_window25/adapter --context window25 --out runs/e2_window25 --skip_if_done --eval_split test
+
+  eval 16/490  1s
+  eval 96/490  50s
+  eval 176/490  112s
+  eval 256/490  160s
+  eval 336/490  234s
+  eval 416/490  279s
+  eval 490/490  291s
+SCORES {"n": 490, "exact_precision": 62.69, "exact_recall": 53.43, "exact_f1": 54.72, "id_free_precision": 70.86, "id_free_recall": 60.35, "id_free_f1": 61.79, "balanced_acc": 89.82, "recall_changing": 83.64, "recall_unchanged": 96.0, "change_detection_acc": 84.9, "n_unchanged": 50}
+=== e2_window25 (test): finished in 5.1 min
+
+=== e2_window5 (test) starting 00:30:34
+    /usr/local/bin/python -u run_model.py --mode eval_adapter --adapter runs/e2_window5/adapter --context window5 --out runs/e2_window5 --skip_if_done --eval_split test
+
+  eval 16/490  3s
+  eval 96/490  39s
+  eval 176/490  119s
+  eval 256/490  168s
+  eval 336/490  214s
+  eval 416/490  271s
+  eval 490/490  288s
+SCORES {"n": 490, "exact_precision": 56.8, "exact_recall": 49.16, "exact_f1": 50.06, "id_free_precision": 67.62, "id_free_recall": 57.99, "id_free_f1": 59.3, "balanced_acc": 87.8, "recall_changing": 81.59, "recall_unchanged": 94.0, "change_detection_acc": 82.86, "n_unchanged": 50}
+=== e2_window5 (test): finished in 5.0 min
+
+=== e2_none (test) starting 00:35:36
+    /usr/local/bin/python -u run_model.py --mode eval_adapter --adapter runs/e2_none/adapter --context none --out runs/e2_none --skip_if_done --eval_split test
+
+  eval 16/490  3s
+  eval 96/490  60s
+  eval 176/490  108s
+  eval 256/490  155s
+  eval 336/490  235s
+  eval 416/490  269s
+  eval 490/490  304s
+SCORES {"n": 490, "exact_precision": 40.43, "exact_recall": 36.23, "exact_f1": 36.14, "id_free_precision": 60.96, "id_free_recall": 52.95, "id_free_f1": 53.51, "balanced_acc": 77.7, "recall_changing": 93.41, "recall_unchanged": 62.0, "change_detection_acc": 90.2, "n_unchanged": 50}
+=== e2_none (test): finished in 5.3 min
+
+=== e3_big_window25 (test) starting 00:40:53
+    /usr/local/bin/python -u run_model.py --mode eval_adapter --adapter runs/e3_big_window25/adapter --context window25 --model Qwen/Qwen2.5-1.5B-Instruct --eval_bs 8 --out runs/e3_big_window25 --skip_if_done --eval_split test
+
+  eval 8/490  2s
+  eval 48/490  38s
+  eval 88/490  124s
+  eval 128/490  183s
+  eval 168/490  284s
+  eval 208/490  353s
+  eval 248/490  407s
+  eval 288/490  464s
+  eval 328/490  556s
+  eval 368/490  637s
+  eval 408/490  689s
+  eval 448/490  699s
+  eval 488/490  719s
+  eval 490/490  721s
+SCORES {"n": 490, "exact_precision": 63.68, "exact_recall": 55.07, "exact_f1": 56.25, "id_free_precision": 71.83, "id_free_recall": 61.28, "id_free_f1": 62.67, "balanced_acc": 91.32, "recall_changing": 88.64, "recall_unchanged": 94.0, "change_detection_acc": 89.18, "n_unchanged": 50}
+=== e3_big_window25 (test): finished in 12.3 min
+
+=== e3_big_full (dev) starting 00:53:11
+    /usr/local/bin/python -u run_model.py --mode train --context full --model Qwen/Qwen2.5-1.5B-Instruct --grad_ckpt --eval_bs 8 --out runs/e3_big_full --skip_if_done
+
+trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
+training examples: 3129  (skipped 644 with answers over 768 tokens; 584 pages cut to fit 2048 tokens)
+
+epoch 1 step 20/784 loss 0.6476 2143 tokens/s
+epoch 1 step 40/784 loss 0.4552 2273 tokens/s
+epoch 1 step 60/784 loss 0.3746 2316 tokens/s
+epoch 1 step 80/784 loss 0.3085 2344 tokens/s
+epoch 1 step 100/784 loss 0.2260 2357 tokens/s
+epoch 1 step 120/784 loss 0.2193 2365 tokens/s
+epoch 1 step 140/784 loss 0.2392 2373 tokens/s
+epoch 1 step 160/784 loss 0.2814 2380 tokens/s
+epoch 1 step 180/784 loss 0.2112 2385 tokens/s
+epoch 1 step 200/784 loss 0.2157 2389 tokens/s
+epoch 1 step 220/784 loss 0.1559 2391 tokens/s
+epoch 1 step 240/784 loss 0.1654 2394 tokens/s
+epoch 1 step 260/784 loss 0.1325 2397 tokens/s
+epoch 1 step 280/784 loss 0.1938 2399 tokens/s
+epoch 1 step 300/784 loss 0.1669 2401 tokens/s
+epoch 1 step 320/784 loss 0.1600 2402 tokens/s
+epoch 1 step 340/784 loss 0.1625 2403 tokens/s
+epoch 1 step 360/784 loss 0.1514 2403 tokens/s
+epoch 1 step 380/784 loss 0.1234 2404 tokens/s
+epoch 2 step 400/784 loss 0.1364 2404 tokens/s
+epoch 2 step 420/784 loss 0.1178 2405 tokens/s
+epoch 2 step 440/784 loss 0.1136 2406 tokens/s
+epoch 2 step 460/784 loss 0.0966 2407 tokens/s
+epoch 2 step 480/784 loss 0.1073 2407 tokens/s
+epoch 2 step 500/784 loss 0.1198 2407 tokens/s
+epoch 2 step 520/784 loss 0.1133 2408 tokens/s
+epoch 2 step 540/784 loss 0.1297 2408 tokens/s
+epoch 2 step 560/784 loss 0.1026 2406 tokens/s
+epoch 2 step 580/784 loss 0.1237 2408 tokens/s
+epoch 2 step 600/784 loss 0.1221 2407 tokens/s
+epoch 2 step 620/784 loss 0.0902 2408 tokens/s
+epoch 2 step 640/784 loss 0.1072 2409 tokens/s
+epoch 2 step 660/784 loss 0.0793 2409 tokens/s
+epoch 2 step 680/784 loss 0.1094 2409 tokens/s
+epoch 2 step 700/784 loss 0.1136 2409 tokens/s
+epoch 2 step 720/784 loss 0.0915 2410 tokens/s
+epoch 2 step 740/784 loss 0.0879 2410 tokens/s
+epoch 2 step 760/784 loss 0.0951 2411 tokens/s
+epoch 2 step 780/784 loss 0.1021 2410 tokens/s
+epoch 2 step 784/784 loss 0.0874 2410 tokens/s
+  eval 8/531  5s
+  eval 48/531  68s
+  eval 88/531  150s
+  eval 128/531  195s
+  eval 168/531  265s
+  eval 208/531  348s
+  eval 248/531  395s
+  eval 288/531  468s
+  eval 328/531  527s
+  eval 368/531  616s
+  eval 408/531  717s
+  eval 448/531  748s
+  eval 488/531  764s
+  eval 528/531  782s
+  eval 531/531  784s
+SCORES {"n": 531, "exact_precision": 62.74, "exact_recall": 52.22, "exact_f1": 54.09, "id_free_precision": 71.36, "id_free_recall": 58.47, "id_free_f1": 60.57, "balanced_acc": 91.8, "recall_changing": 83.61, "recall_unchanged": 100.0, "change_detection_acc": 85.12, "n_unchanged": 49}
+=== e3_big_full (dev): finished in 69.9 min
+
+=== e3_big_full (test) starting 02:03:05
+    /usr/local/bin/python -u run_model.py --mode eval_adapter --adapter runs/e3_big_full/adapter --context full --model Qwen/Qwen2.5-1.5B-Instruct --eval_bs 8 --out runs/e3_big_full --skip_if_done --eval_split test
+
+  eval 8/490  2s
+  eval 48/490  37s
+  eval 88/490  113s
+  eval 128/490  153s
+  eval 168/490  227s
+  eval 208/490  307s
+  eval 248/490  359s
+  eval 288/490  401s
+  eval 328/490  496s
+  eval 368/490  551s
+  eval 408/490  583s
+  eval 448/490  597s
+  eval 488/490  622s
+  eval 490/490  624s
+SCORES {"n": 490, "exact_precision": 64.0, "exact_recall": 54.51, "exact_f1": 55.8, "id_free_precision": 72.86, "id_free_recall": 61.22, "id_free_f1": 62.78, "balanced_acc": 92.09, "recall_changing": 88.18, "recall_unchanged": 96.0, "change_detection_acc": 88.98, "n_unchanged": 50}
+=== e3_big_full (test): finished in 10.6 min
+
+ALL RUNS FOR PART 1 ATTEMPTED. Now run the summary cell.
+RESULTS SUMMARY  (all numbers are percentages; dev = held-out development tasks)
+
+1. MAIN TABLE (dev)
+  run                                             n      P      R     F1  IDfree BalAcc  %capped %pagecut
+  Always 'no change'                            531   39.2   24.7   27.6   27.6   50.0    -      -  
+  0.5B zero-shot                                531    2.7    2.3    1.9    1.9   54.3    9.4   17.5
+  0.5B two-shot                                 531   19.3   13.7   14.6   16.1   53.0    6.2   51.2
+  0.5B LoRA, full page (E1)                     531   60.3   50.1   51.9   59.5   91.9    0.6   17.5
+  0.5B LoRA, 25-line window                     531   60.5   50.5   52.2   58.7   89.2    0.2    0.0
+  0.5B LoRA, 5-line window                      531   57.3   48.2   49.7   58.4   89.2    1.3    0.0
+  0.5B LoRA, no page                            531   40.4   34.7   35.2   51.3   83.9    0.4    0.0
+  1.5B LoRA, 25-line window                     531   61.2   51.6   53.1   60.2   91.9    2.1    0.0
+  1.5B LoRA, full page                          531   62.7   52.2   54.1   60.6   91.8    0.9   17.5
+
+2. BY TARGET (can the acted-on element be found on the page?)
+  run                                           located: F1 IDfree  n | fallback: F1 IDfree  n
+  Always 'no change'                             25.8   25.8  463 |   39.9   39.9   68
+  0.5B zero-shot                                  1.4    1.4  463 |    5.3    5.3   68
+  0.5B two-shot                                  14.0   15.8  463 |   18.2   18.4   68
+  0.5B LoRA, full page (E1)                      53.0   61.8  463 |   44.3   44.4   68
+  0.5B LoRA, 25-line window                      54.0   61.5  463 |   39.9   39.9   68
+  0.5B LoRA, 5-line window                       51.1   61.1  463 |   39.8   39.8   68
+  0.5B LoRA, no page                             34.9   52.2  463 |   37.3   45.2   68
+  1.5B LoRA, 25-line window                      54.4   62.2  463 |   45.0   46.0   68
+  1.5B LoRA, full page                           55.3   62.6  463 |   45.7   46.6   68
+
+3. BY ANSWER LENGTH (long = over 768 tokens, never seen in training)
+  run                                             short: F1 IDfree  n |     long: F1 IDfree  n
+  Always 'no change'                             33.5   33.5  435 |    0.9    0.9   96
+  0.5B zero-shot                                  2.3    2.3  435 |    0.0    0.0   96
+  0.5B two-shot                                  17.7   19.6  435 |    0.3    0.7   96
+  0.5B LoRA, full page (E1)                      61.6   70.5  435 |    8.0    9.8   96
+  0.5B LoRA, 25-line window                      61.4   69.0  435 |   10.7   12.0   96
+  0.5B LoRA, 5-line window                       59.1   69.0  435 |    7.1    9.9   96
+  0.5B LoRA, no page                             41.8   60.9  435 |    5.3    7.5   96
+  1.5B LoRA, 25-line window                      62.4   70.7  435 |   11.2   12.5   96
+  1.5B LoRA, full page                           63.6   71.2  435 |   11.2   12.3   96
+
+4. WAS THE SAME ANSWER IN THE TRAINING DATA? (ids and order ignored)
+  run                                              seen: F1 IDfree  n |   unseen: F1 IDfree  n
+  Always 'no change'                             54.3   54.3  171 |   14.9   14.9  360
+  0.5B zero-shot                                  2.8    2.7  171 |    1.4    1.5  360
+  0.5B two-shot                                  26.4   26.9  171 |    9.0   11.0  360
+  0.5B LoRA, full page (E1)                      72.4   74.2  171 |   42.1   52.6  360
+  0.5B LoRA, 25-line window                      72.5   73.8  171 |   42.6   51.5  360
+  0.5B LoRA, 5-line window                       71.9   75.8  171 |   39.1   50.0  360
+  0.5B LoRA, no page                             51.7   59.7  171 |   27.4   47.3  360
+  1.5B LoRA, 25-line window                      72.5   76.5  171 |   44.0   52.4  360
+  1.5B LoRA, full page                           73.2   75.1  171 |   45.0   53.7  360
+
+5. BY WEBSITE (for held-out runs, that site was never trained on)
+  run                                          shopping: F1 IDfree  n | shopping_admin: F1 IDfree  n |   gitlab: F1 IDfree  n |   reddit: F1 IDfree  n |      map: F1 IDfree  n
+  Always 'no change'                             44.0   44.0   81 |   24.2   24.2  160 |   20.9   20.9   51 |   31.4   31.4   78 |   23.4   23.4  153
+  0.5B zero-shot                                  0.3    0.3   81 |    0.2    0.2  160 |    1.5    1.5   51 |    3.0    2.8   78 |    4.0    4.2  153
+  0.5B two-shot                                  18.0   18.2   81 |    8.3    8.7  160 |   10.8   11.5   51 |   23.9   28.4   78 |   16.3   18.6  153
+  0.5B LoRA, full page (E1)                      51.0   51.8   81 |   41.0   47.8  160 |   36.5   46.0   51 |   56.2   73.5   78 |   68.1   75.2  153
+  0.5B LoRA, 25-line window                      52.0   52.6   81 |   40.6   44.4  160 |   47.7   57.6   51 |   55.0   69.9   78 |   66.4   73.8  153
+  0.5B LoRA, 5-line window                       51.5   53.3   81 |   37.8   45.3  160 |   34.4   48.7   51 |   57.3   72.2   78 |   64.2   73.1  153
+  0.5B LoRA, no page                             40.9   45.3   81 |   23.0   34.2  160 |   19.2   34.4   51 |   44.4   72.1   78 |   46.7   68.2  153
+  1.5B LoRA, 25-line window                      51.1   51.9   81 |   39.4   44.9  160 |   53.1   62.0   51 |   59.2   73.4   78 |   67.1   74.6  153
+  1.5B LoRA, full page                           52.5   52.9   81 |   41.3   44.9  160 |   47.8   55.5   51 |   59.5   74.6   78 |   69.2   77.0  153
+
+6. BY ACTION TYPE
+  run                                             click: F1 IDfree  n |     type: F1 IDfree  n |   scroll: F1 IDfree  n |    hover: F1 IDfree  n |     goto: F1 IDfree  n |  go_back: F1 IDfree  n
+  Always 'no change'                             22.8   22.8  188 |   23.7   23.7  240 |   62.2   62.2   31 |   56.5   56.5   35 |   10.4   10.4   15 |   28.6   28.6   18
+  0.5B zero-shot                                  0.6    0.6  188 |    2.2    2.2  240 |   11.2   11.2   31 |    0.0    0.0   35 |    0.8    0.8   15 |    0.0    0.0   18
+  0.5B two-shot                                   9.7   10.2  188 |   15.2   18.1  240 |   23.9   24.1   31 |   29.9   30.0   35 |    5.6    5.6   15 |   23.0   23.0   18
+  0.5B LoRA, full page (E1)                      42.4   48.4  188 |   60.8   73.0  240 |   62.2   62.2   31 |   56.5   56.5   35 |   26.6   26.6   15 |   31.8   32.4   18
+  0.5B LoRA, 25-line window                      43.2   49.8  188 |   62.1   71.3  240 |   62.2   62.2   31 |   56.5   56.5   35 |   10.4   10.4   15 |   28.6   28.6   18
+  0.5B LoRA, 5-line window                       40.9   49.6  188 |   58.4   70.7  240 |   62.2   62.2   31 |   56.5   56.5   35 |   10.3   10.3   15 |   28.6   28.6   18
+  0.5B LoRA, no page                             23.8   38.1  188 |   40.5   62.6  240 |   62.2   62.2   31 |   56.5   56.5   35 |   11.1   40.8   15 |   18.3   22.2   18
+  1.5B LoRA, 25-line window                      44.0   52.6  188 |   62.1   70.6  240 |   62.2   62.2   31 |   56.5   56.5   35 |   29.9   34.3   15 |   28.6   28.6   18
+  1.5B LoRA, full page                           44.0   50.4  188 |   64.0   73.1  240 |   62.2   62.2   31 |   56.5   56.5   35 |   36.7   41.2   15 |   28.6   28.6   18
+
+7. BY NUMBER OF CHANGED ITEMS
+  run                                                 0: F1 IDfree  n |      1-5: F1 IDfree  n |     6-20: F1 IDfree  n |      21+: F1 IDfree  n
+  Always 'no change'                            100.0  100.0   49 |   41.4   41.4  190 |   14.3   14.3   99 |    2.4    2.4  193
+  0.5B zero-shot                                  7.4    7.1   49 |    2.6    2.5  190 |    0.8    1.0   99 |    0.3    0.4  193
+  0.5B two-shot                                  44.2   44.2   49 |   24.9   28.1  190 |    6.1    7.2   99 |    1.3    1.8  193
+  0.5B LoRA, full page (E1)                     100.0  100.0   49 |   78.0   89.3  190 |   43.5   52.0   99 |   18.2   23.9  193
+  0.5B LoRA, 25-line window                     100.0  100.0   49 |   77.0   86.8  190 |   44.5   54.2   99 |   19.7   22.8  193
+  0.5B LoRA, 5-line window                      100.0  100.0   49 |   77.7   88.8  190 |   39.6   55.6   99 |   14.6   19.2  193
+  0.5B LoRA, no page                             87.9   87.9   49 |   53.3   72.1  190 |   22.3   51.9   99 |   10.8   21.1  193
+  1.5B LoRA, 25-line window                      99.3   99.3   49 |   79.3   89.0  190 |   43.2   56.8   99 |   20.8   23.6  193
+  1.5B LoRA, full page                          100.0  100.0   49 |   80.0   89.2  190 |   45.7   55.9   99 |   21.2   24.8  193
+
+8. WITH THE EXTENDED DECODING BUDGET (answers that hit the cap re-decoded with a 4,096-token cap)
+  
+  0.5B LoRA, full page (E1)                    all: F1   51.8 IDfree   59.5 | long answers: F1    8.0 IDfree    9.8
+
+9. TRAINING DETAILS
+  run                                          train skipLong pagecut oom trainMin  tok/s evalMin  GPU
+  0.5B LoRA, full page (E1)                     3129   644   584    0    20.8   6495    9.9  NVIDIA A10G
+  0.5B LoRA, 25-line window                     3129   644     0    0    18.5   5772    6.5  NVIDIA A10G
+  0.5B LoRA, 5-line window                      3129   644     0    0    18.2   3093    6.9  NVIDIA A10G
+  0.5B LoRA, no page                            3129   644     0    0    18.1   2097    5.4  NVIDIA A10G
+  1.5B LoRA, 25-line window                     3129   644     0    0    46.8   2285   14.3  NVIDIA A10G
+  1.5B LoRA, full page                          3129   644   584    0    56.0   2410   13.2  NVIDIA A10G
+
+10. FINAL TEST SET (touched once, after all choices were made on dev)
+  run                                             n      P      R     F1  IDfree BalAcc shortF1 locatedF1
+  Always 'no change'                            490   40.1   26.1   28.6   28.6   50.0   35.5   26.6
+  0.5B zero-shot                                490    4.5    2.4    2.6    2.8   56.7    3.3    2.9
+  0.5B two-shot                                 490   20.1   16.2   16.3   18.2   55.8   20.3   15.8
+  0.5B LoRA, full page (E1)                     490   62.7   53.0   54.3   60.8   92.8   65.6   54.6
+  0.5B LoRA, 25-line window                     490   62.7   53.4   54.7   61.8   89.8   65.9   55.6
+  0.5B LoRA, 5-line window                      490   56.8   49.2   50.1   59.3   87.8   61.4   50.0
+  0.5B LoRA, no page                            490   40.4   36.2   36.1   53.5   77.7   44.4   35.3
+  1.5B LoRA, 25-line window                     490   63.7   55.1   56.2   62.7   91.3   67.1   56.7
+  1.5B LoRA, full page                          490   64.0   54.5   55.8   62.8   92.1   67.2   56.0
+
+11. WORKED EXAMPLES from e1_full (full prompts are in runs/examples_for_paper.json)
+
+  [correct]  exact F1 100, ID-free F1 100  site=gitlab
+  ACTION: click [3851] where [3851] is button 'Clear'
+  GOLD:   New items: / None /  / Deleted items: / [3916] StaticText 'JohnDoe' / [3851] button 'Clear' /  / Updated items: / [3850] searchbox 'Search for projects, issues, etc.' focused: True
+  MODEL:  New items: / None /  / Deleted items: / [3916] StaticText 'JohnDoe' / [3851] button 'Clear' /  / Updated items: / [3850] searchbox 'Search for projects, issues, etc.' focused: True
+
+  [right_content_wrong_ids]  exact F1 67, ID-free F1 100  site=reddit
+  ACTION: type [4347] [Advice on Finding Time for Each Other in Relationships ] where [4347] is textbox 'Title *' required: True
+  GOLD:   New items: / [4808] StaticText 'Advice on Finding Time for Each Other in Relationships' /  / Deleted items: / None /  / Updated items: / [4347] textbox 'Title *' focused: True required: True
+  MODEL:  New items: / [4817] StaticText 'Advice on Finding Time for Each Other in Relationships' /  / Deleted items: / None /  / Updated items: / [4347] textbox 'Title *' focused: True required: True
+
+  [partly_right]  exact F1 25, ID-free F1 25  site=other
+  ACTION: goto [http://www.carnegiesciencecenter.org/]
+  GOLD:   New items: / [7] heading '403 Forbidden' / [5] separator '' orientation: horizontal / [8] StaticText 'nginx' /  / Deleted items: / None /  / Updated items: / [1] RootWebArea '403 Forbidden' focused: True
+  MODEL:  New items: / None /  / Deleted items: / None /  / Updated items: / None
+
+12. 'SAYS NOTHING CHANGES' ERRORS in e1_full: 78 of 482 changing transitions; 22 of those have long answers, 33 are fallback actions
+
+Saved: runs/summary.txt, runs/summary.json, runs/examples_for_paper.json, runs/errors_to_label.txt
+[2026-12-17 02:13:46Z] job ended with exit code 0
