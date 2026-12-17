@@ -1,0 +1,517 @@
+\begin{filecontents*}[overwrite]{references.bib}
+@inproceedings{chae2025wma,
+  title     = {Web Agents with World Models: Learning and Leveraging Environment Dynamics in Web Navigation},
+  author    = {Chae, Hyungjoo and Kim, Namyoung and Ong, Kai Tzu-iunn and Gwak, Minju and Song, Gwanwoo and Kim, Jihoon and Kim, Sunghwan and Lee, Dongha and Yeo, Jinyoung},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025}
+}
+@inproceedings{wu2025rlvr,
+  title     = {{RLVR-World}: Training World Models with Reinforcement Learning},
+  author    = {Wu, Jialong and Yin, Shaofeng and Feng, Ningya and Long, Mingsheng},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025}
+}
+@inproceedings{xiao2026webworld,
+  title     = {{WebWorld}: A Large-Scale World Model for Web Agent Training},
+  author    = {Xiao, Zikai and Tu, Jianhong and Zou, Chuhang and Zuo, Yuxin and Li, Zhi and Wang, Peng and Yu, Bowen and Huang, Fei and Lin, Junyang and Liu, Zuozhu},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {306},
+  pages     = {138952--138977},
+  year      = {2026}
+}
+@article{gu2025webdreamer,
+  title   = {Is Your {LLM} Secretly a World Model of the Internet? Model-Based Planning for Web Agents},
+  author  = {Gu, Yu and Zhang, Kai and Ning, Yuting and Zheng, Boyuan and Gou, Boyu and Xue, Tianci and Chang, Cheng and Srivastava, Sanjari and Xie, Yanan and Qi, Peng and Sun, Huan and Su, Yu},
+  journal = {Transactions on Machine Learning Research (TMLR)},
+  year    = {2025},
+  note    = {arXiv:2411.06559}
+}
+@inproceedings{fang2025webevolver,
+  title     = {{WebEvolver}: Enhancing Web Agent Self-Improvement with Co-evolving World Model},
+  author    = {Fang, Tianqing and Zhang, Hongming and Zhang, Zhisong and Ma, Kaixin and Yu, Wenhao and Mi, Haitao and Yu, Dong},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2025}
+}
+@article{ding2026dynaweb,
+  title   = {{DynaWeb}: Model-Based Reinforcement Learning of Web Agents},
+  author  = {Ding, Hang and Liu, Peidong and Wang, Junqiao and Ji, Ziwei and Cao, Meng and Zhang, Rongzhao and Ai, Lynn and Yang, Eric and Shi, Tianyu and Yu, Lei},
+  journal = {arXiv preprint arXiv:2601.22149},
+  year    = {2026}
+}
+@article{zuo2026agentworld,
+  title   = {{Qwen-AgentWorld}: Language World Models for General Agents},
+  author  = {Zuo, Yuxin and Xiao, Zikai and Sheng, Li and Huang, Fei and Tu, Jianhong and others},
+  journal = {arXiv preprint arXiv:2606.24597},
+  year    = {2026}
+}
+@article{li2025wordworld,
+  title   = {From Word to World: Can Large Language Models be Implicit Text-based World Models?},
+  author  = {Li, Yixia and Wang, Hongru and Qiu, Jiahao and Yin, Zhenfei and Zhang, Dongdong and Qian, Cheng and Li, Zeping and Ma, Pony and Chen, Guanhua and Ji, Heng},
+  journal = {arXiv preprint arXiv:2512.18832},
+  year    = {2025}
+}
+@article{li2026survey,
+  title   = {Bridging the Agent-World Gap: Language World Models for {LLM}-based Agents},
+  author  = {Li, Yixia and Wang, Hongru and Lai, Peng and Ruan, Zhiwen and Zhu, He and others},
+  journal = {arXiv preprint arXiv:2606.09032},
+  year    = {2026}
+}
+@inproceedings{zhou2024webarena,
+  title     = {{WebArena}: A Realistic Web Environment for Building Autonomous Agents},
+  author    = {Zhou, Shuyan and Xu, Frank F. and Zhu, Hao and Zhou, Xuhui and Lo, Robert and Sridhar, Abishek and Cheng, Xianyi and Ou, Tianyue and Bisk, Yonatan and Fried, Daniel and Alon, Uri and Neubig, Graham},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024}
+}
+@inproceedings{deng2023mind2web,
+  title     = {{Mind2Web}: Towards a Generalist Agent for the Web},
+  author    = {Deng, Xiang and Gu, Yu and Zheng, Boyuan and Chen, Shijie and Stevens, Samuel and Wang, Boshi and Sun, Huan and Su, Yu},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023}
+}
+@inproceedings{hu2022lora,
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022}
+}
+@article{qwen2024qwen25,
+  title   = {{Qwen2.5} Technical Report},
+  author  = {{Qwen Team}},
+  journal = {arXiv preprint arXiv:2412.15115},
+  year    = {2024}
+}
+@article{ha2018world,
+  title   = {World Models},
+  author  = {Ha, David and Schmidhuber, J{\"u}rgen},
+  journal = {arXiv preprint arXiv:1803.10122},
+  year    = {2018}
+}
+\end{filecontents*}
+
+\documentclass{article}
+
+\PassOptionsToPackage{numbers}{natbib}
+\usepackage[final]{neurips_2019}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xparse}
+\usepackage{tikz}
+
+\definecolor{vizblue}{HTML}{257DE0}
+\definecolor{vizorange}{HTML}{F47230}
+\definecolor{vizgray}{HTML}{8A8A8A}
+\definecolor{viztext}{HTML}{191919}
+\definecolor{viztexttwo}{HTML}{666666}
+\definecolor{vizgrid}{HTML}{E3E3E3}
+% one line of an accessibility tree in the example figure
+\newcommand{\tl}[1]{\mbox{\ttfamily\frenchspacing #1}\par}
+% inline code without the double space that typewriter fonts put after a colon
+\newcommand{\code}[1]{\texttt{\frenchspacing #1}}
+% a column with a rounded top: x, width, height, colour
+\newcommand{\vizbar}[4]{\fill[#4] (#1,0) -- ++(0,#3-0.05) arc[start angle=180,end angle=90,radius=0.05]
+  -- ++(#2-0.1,0) arc[start angle=90,end angle=0,radius=0.05] -- ++(0,-#3+0.05) -- cycle;}
+
+\newif\ifshowinstructions
+\showinstructionstrue
+% HIDE INSTRUCTIONS: uncomment the next line before compiling your submission.
+\showinstructionsfalse
+
+\newcommand{\note}[1]{\ifshowinstructions#1\fi}
+\NewDocumentEnvironment{instructions}{+b}
+  {\ifshowinstructions #1\par\fi}
+  {}
+
+\NewDocumentCommand{\projecttitle}{m m m O{} O{}}{%
+  \title{%
+    #1\\[0.7em]
+    {\normalsize\normalfont
+      Columbia COMS 4705 Final Project
+    }\\[0.8em]
+    \parbox{0.95\textwidth}{%
+      \normalfont\small\centering
+
+      \textbf{Keywords:} \textit{#2}
+      \par\vspace{0.4em}
+
+      \textbf{TA Mentor:} #3%
+
+      \if\relax\detokenize{#4}\relax\else
+        \par\vspace{0.4em}
+        \textbf{External Collaborators:} #4%
+      \fi
+
+      \if\relax\detokenize{#5}\relax\else
+        \par\vspace{0.4em}
+        \textbf{Sharing Project:} #5%
+      \fi
+      \par
+    }%
+  }%
+}
+
+%%%%%%
+
+\projecttitle
+  {Parameter-Efficient World Models for Web Pages}
+  {web agents, world models, next-state prediction, LoRA fine-tuning, evaluation}
+  {Rishika Mamidibathula}
+  []
+  []
+
+\author{
+  Ashlee Chae \\
+  Department of Computer Science \\
+  Columbia University \\
+  \texttt{alc2339@columbia.edu}
+  \And
+  Lynsey Overturf \\
+  Department of Computer Science \\
+  Columbia University \\
+  \texttt{lro2118@columbia.edu}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  Web agents, language models that carry out tasks in a browser, cannot foresee what an action will do. A world model predicts it before the action is taken. Existing ones have 1.8B to 120B parameters and read the entire page, yet an agent calls one for every action it considers. We ask how small such a model can be and how much of the page it needs. We train the 0.5B-parameter language model Qwen2.5-0.5B with LoRA, a parameter-efficient method that keeps the model's weights fixed and trains only 8.8M added ones. Given a web page as text, one line per button, link or other element, and an action such as a click, the model lists the lines the action adds, deletes or changes. Four versions read different amounts of the page: all of it, the 25 or 5 lines nearest the element the action targets, or none. In RLVR-World's data (the closest prior work), every test task (a goal given to the agent) also appears in training, so we divide the data again, keeping test tasks out of training. We score answers by exact-match F1: a predicted line counts only if it equals a line of the true answer. On the test set the full-page version scores 54.5, against 28.6 for always answering ``no change'', 2.8 for the same model without our training, and 55.0 for RLVR-World's 1.8B model, trained on these tasks. The 25-line version scores 54.6, the 5-line 50.4 and the no-page 35.8; the three-times-larger Qwen2.5-1.5B scores 55.9. But the 25-line version wrongly answers ``no change'' for 29\% of test clicks that change the page (full page: 5\%), and on a website left out of training the full-page version scores only 2 to 7 points above always answering ``no change''.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{web agent} is a language model that carries out a task in a browser, such as ``follow JohnDoe on GitLab'', by reading the page and issuing actions like \texttt{click} and \texttt{type}. Today's agents choose each action without knowing what it will do. They find out only after acting, and some actions (submitting an order, deleting a repository) cannot be undone. A \emph{world model} addresses this. The term comes from reinforcement learning~\cite{ha2018world} and means a model that predicts the next state of an environment from the current state and an action. An agent that has one can try candidate actions ``in its head'' and keep the best~\cite{chae2025wma,gu2025webdreamer}.
+
+Published world models for the web are large. They prompt GPT-4o~\cite{gu2025webdreamer} or fine-tune models of 8B to 120B parameters~\cite{chae2025wma,xiao2026webworld,fang2025webevolver,ding2026dynaweb}. The smallest, RLVR-World~\cite{wu2025rlvr}, updates all weights of a 1.8B model and feeds it the whole page behind a 1,100-token instruction. Size matters because a world model is called once per \emph{candidate} action: an agent that weighs five actions at every step pays for it five times. Yet to our knowledge no one has measured how small a web world model can be, or how much of the page it must read.
+
+We study the small end. We fine-tune Qwen2.5-0.5B and 1.5B~\cite{qwen2024qwen25}, open language models with 0.5 and 1.5 billion parameters, with LoRA~\cite{hu2022lora}, which keeps a model's weights fixed and trains a small set of added ones, on RLVR-World's task: given the user's objective, the page and an action, write the lines of the page that the action adds, deletes and updates (Figure~\ref{fig:example}). We ask three questions. \textbf{Q1}: does a fine-tuned small model beat trivial and untrained baselines on tasks it has never seen? \textbf{Q2}: how much of the page does it need: all of it, a few lines around the element the action targets (the \emph{acted-on element}), or none? \textbf{Q3}: how much does tripling the model size help? Our findings are:
+
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Cleaner data and metrics.} In RLVR-World's released data, 10\% of rows record an environment error message as the action, a further 15\% are duplicates, and every test task also occurs in training. We clean the data, split it by task (one user goal), and add two scores to the standard F1: \emph{ID-free F1}, which ignores the ID number the browser gives each element (a new element's ID cannot be predicted), and \emph{balanced accuracy} at detecting whether a page changes (Sections~\ref{sec:data} and~\ref{sec:exp}).
+  \item \textbf{Q1.} With 8.8M trained parameters and 24 minutes of training on one GPU, the 0.5B model reaches 54.5 \emph{exact F1} (a predicted line must equal a line of the true answer) on our test set, against 28.6 for always answering ``no change'' (the no-change baseline), 2.8 without fine-tuning, and 55.0 for RLVR-World's released 1.8B model, which was trained on our test tasks.
+  \item \textbf{Q2.} A window of 25 lines around the acted-on element matches the full page in exact F1 (54.6). It loses on the 13\% of actions that name no element and in detecting change. Five lines cost 4 points and no page 19.
+  \item \textbf{Q3.} The 1.5B model adds 1.3 points on test (2.1 on the development set, \emph{dev}).
+  \item \textbf{Limits.} On a website held out of training the model scores only 2 to 7 points above the no-change baseline. It also fails on large changes (9 F1 on answers over 768 tokens), and a hand analysis of 50 errors shows it inventing content that only the server knows.
+\end{itemize}
+
+\section{Related Work}
+
+\paragraph{Web agents and benchmarks.} WebArena~\cite{zhou2024webarena} hosts working copies of five kinds of website (an online shop, its admin panel, GitLab, a Reddit-like forum and a map) so that agents can be tested reproducibly; Mind2Web~\cite{deng2023mind2web} instead collects human demonstrations on real sites. WebArena agents usually read the page as text (Section~\ref{sec:data}).
+
+\paragraph{World models for the web.} Chae et al.~\cite{chae2025wma} showed that language models are poor at foreseeing the result of their own web actions. They recorded about 14K transitions (single agent steps) on WebArena and fine-tuned an 8B model to describe, in free text, what changes between two pages; an agent that consults it chooses better actions. WebDreamer~\cite{gu2025webdreamer} uses GPT-4o as the world model and also trains a 7B one. Later systems scale up: WebEvolver~\cite{fang2025webevolver} fine-tunes a 70B world model, DynaWeb~\cite{ding2026dynaweb} trains its agent inside a 120B one, WebWorld~\cite{xiao2026webworld} trains 8B to 32B models on a million recorded agent runs, and Qwen-AgentWorld~\cite{zuo2026agentworld} uses models of 35B parameters and more. Li et al.~\cite{li2025wordworld} study text environments, and a survey~\cite{li2026survey} reviews the area.
+
+\paragraph{RLVR-World.} RLVR-World~\cite{wu2025rlvr} is the work we build on. It turns Chae et al.'s transitions into the task of writing three lists of changed page lines, which can be scored automatically with F1. Its authors fine-tune a 1.8B model on about 7K transitions (49.9 F1), then continue training with reinforcement learning, which rewards the model for the F1 of its own answers (65.1). The better world model raises a WebArena agent's success rate from 12.1\% to 14.3\%.
+
+\paragraph{Where we fit.} This line of work makes world models larger and better trained. We go the other way and measure how far the model and its input can shrink: under a third of RLVR-World's size, with under 2\% of the weights trained, and with the input cut from the whole page to a few lines. Because RLVR-World's test tasks all appear in its training data, its numbers also cannot say how a model does on new tasks or new websites. Ours can.
+
+\begin{figure}[t]
+  \centering
+  \setlength{\fboxsep}{5pt}%
+  \fbox{%
+  \begin{minipage}[t]{0.40\linewidth}\scriptsize\setlength{\fboxsep}{1pt}%
+    {\footnotesize\textbf{Input}}\par\vspace{2pt}
+    \tl{OBJECTIVE: Ask for advice about finding}
+    \tl{~~time for each other in a subreddit for}
+    \tl{~~relations}
+    \tl{URL: http://<host>:9999/submit}
+    \tl{PAGE: \textrm{\textit{(30 lines in full; 7 shown)}}}
+    \tl{~~...}
+    \tl{~~[4144] heading 'Create submission'}
+    \tl{~~[4171] radio 'URL' checked: true}
+    \tl{~~[4359] StaticText 'Title '}
+    \tl{~~\colorbox{vizorange!35}{[4347] textbox 'Title *' required: True}}
+    \tl{~~[4362] StaticText 'Body'}
+    \tl{~~[4363] textbox 'Body' required: False ...}
+    \tl{~~[4615] button 'Create submission'}
+    \tl{~~...}
+    \tl{ACTION: type [4347] [Advice on Finding}
+    \tl{~~Time for Each Other in Relationships]}
+    \tl{~~where [4347] is textbox 'Title *'}
+    \tl{~~required: True}
+  \end{minipage}\hspace{6pt}\vrule\hspace{7pt}%
+  \begin{minipage}[t]{0.52\linewidth}\scriptsize\setlength{\fboxsep}{1pt}%
+    {\footnotesize\textbf{Reference answer}}\par\vspace{2pt}
+    \tl{New items:}
+    \tl{[4808] StaticText 'Advice on Finding Time for Each}
+    \tl{~~~~~~~Other in Relationships'}
+    \tl{Deleted items:}
+    \tl{None}
+    \tl{Updated items:}
+    \tl{[4347] textbox 'Title *' focused: True required: True}
+    \vspace{3pt}
+    {\footnotesize\textbf{Model answer (fine-tuned 0.5B)}}\par\vspace{2pt}
+    \tl{New items:}
+    \tl{\colorbox{red!18}{[4819]} StaticText 'Advice on Finding Time for Each}
+    \tl{~~~~~~~Other in Relationships'}
+    \tl{Deleted items: None \textrm{\textit{(as above)}}}
+    \tl{Updated items:}
+    \tl{[4347] textbox 'Title *' focused: True required: True}
+    \vspace{3pt}
+    {\footnotesize\textbf{Scoring}}\par\vspace{2pt}
+    {\rmfamily Each answer has 3 items (\code{None} counts as one). \emph{Exact F1}: 2 of the 3 predicted lines equal a reference line in the same list, so P = R = F1 = 66.7. \emph{ID-free F1}: with the IDs removed all 3 match, so F1 = 100.\par}
+  \end{minipage}}
+  \par\vspace{4pt}
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,text=viztext]
+    \node[anchor=south west,inner sep=0pt,font=\footnotesize\bfseries] at (-3.6,0.26) {What each version reads};
+    \node[anchor=south west,inner sep=0pt,text=viztexttwo] at (0,0.26) {line 1};
+    \node[anchor=south east,inner sep=0pt,text=viztexttwo] at (7.2,0.26) {line 120};
+    \node[anchor=south,inner sep=0pt,text=viztexttwo] at (2.97,0.26) {acted-on line};
+    \node[anchor=south west,inner sep=0pt,text=viztexttwo] at (7.4,0.26) {mean input};
+    \foreach \lab/\a/\b/\tok/\mark [count=\i from 0] in {
+        {Full page}/0/7.2/{1,137 tokens}/1,
+        {25-line window}/1.44/4.5/{825 tokens}/1,
+        {5-line window}/2.64/3.3/{342 tokens}/1,
+        {No page}/0/0/{169 tokens}/1,
+        {25-line window, fallback action}/0/3.06/{}/0}{
+      \pgfmathsetmacro{\y}{-0.27*\i}
+      \node[anchor=east,inner sep=0pt] at (-0.15,\y+0.09) {\lab};
+      \fill[vizgrid] (0,\y) rectangle (7.2,\y+0.18);
+      \fill[vizblue] (\a,\y) rectangle (\b,\y+0.18);
+      \ifnum\mark=1 \fill[vizorange] (2.94,\y-0.04) rectangle (3.0,\y+0.22);\fi
+      \node[anchor=west,inner sep=0pt] at (7.4,\y+0.09) {\tok};
+    }
+  \end{tikzpicture}
+  \caption{One example from our development set, a single agent step on the forum site, with the reference answer, the answer of our fine-tuned 0.5B model, and how it is scored. The model predicts the change correctly but cannot know the ID the browser gives the new element. The page is shortened here; the line the action targets is highlighted. Bottom: the lines each version of our model reads (blue) on a 120-line page whose line 50 is acted on (orange). An action that names no element (a \emph{fallback} action) gets the top of the page as its window.}
+  \label{fig:example}
+\end{figure}
+
+\section{Task and Data}
+\label{sec:data}
+
+\paragraph{Task.} A \emph{transition} is one step of an agent's attempt at a task: a page, an action, and the page that results. The page is given as its \emph{accessibility tree}, the text outline of a page that browsers build for screen readers. It has one line per element, holding a numeric ID assigned by the browser, a role, a label and state attributes, for example \code{[4347] textbox 'Title *' required: True}. An action names an operation and usually an element ID: \texttt{click [id]}, \texttt{type [id] [text]}, \texttt{hover [id]}, \texttt{scroll}, \texttt{goto [url]}, \texttt{go\_back}. Following RLVR-World, the model does not write the whole next page, most of which is unchanged. It writes only the difference, as three lists: \emph{New items} (lines that appear), \emph{Deleted items} (lines that disappear) and \emph{Updated items} (lines whose text or attributes change), with \texttt{None} for an empty list. Figure~\ref{fig:example} shows a complete example.
+
+\paragraph{Data.} We use the WebArena transitions collected by Chae et al.~\cite{chae2025wma} in the form released by RLVR-World~\cite{wu2025rlvr}: 6,410 transitions, each with a \emph{reference answer} (the true lists of changes) computed by comparing the two trees. Inspecting them, we found three problems. (1) In 632 rows the ``action'' is an error message from the environment, not an action. (2) Another 984 rows repeat a (page, action) pair that is already present. (3) The released test file has 72 rows, and all 67 of its tasks also occur in the released training file. We removed the rows in (1) and (2) and re-split the remaining 4,794 transitions \emph{by task}. A task is one user objective, and its transitions are the steps of one attempt at it. This gives 3,773 training, 531 development (dev) and 490 test transitions from 492, 61 and 62 tasks, with no dev or test task seen in training. All five WebArena sites appear in every split.
+
+Three properties of the data shape our evaluation. First, about 10\% of transitions change nothing (49 of 531 in dev). Second, answers are very unequal in length: the median dev answer has 8 changed lines but the mean is 26, and 18\% of dev answers are longer than 768 tokens. We call these \emph{long answers}; 60\% of them follow a click. Third, 87\% of dev actions name an element that we can find on the page (\texttt{type}, \texttt{click}, \texttt{hover}). We call these \emph{located} actions and the rest (\texttt{scroll}, \texttt{go\_back}, \texttt{goto}, \texttt{new\_tab}, \texttt{press}) \emph{fallback} actions.
+
+\section{Approach}
+\label{sec:approach}
+
+\paragraph{Model and training.} We use Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct~\cite{qwen2024qwen25}, decoder-only Transformer language models. Rather than update all weights we use LoRA~\cite{hu2022lora}, a \emph{parameter-efficient} fine-tuning method: each chosen weight matrix $W$ is frozen and a low-rank correction is learned, $W' = W + \frac{\alpha}{r}BA$, where $B$ and $A$ have $r$ columns and $r$ rows. We set $r=16$, $\alpha=32$ and dropout 0.05, and adapt every attention and feed-forward projection. This trains 8.8M parameters in the 0.5B model (1.75\% of it) and 18.5M in the 1.5B model (1.18\%). The input $x$ is a 62-token instruction that states the task, followed by the objective, URL, page and action, and the target $y$ is the three lists. The loss is next-token cross-entropy on the answer only, $\mathcal{L}=-\sum_t \log p_\theta(y_t \mid x, y_{<t})$. Compared with RLVR-World we drop its 1,100-token instruction header and the reasoning passage that precedes each released answer, so that a 2,048-token input holds more of the page.
+
+\paragraph{Page context (Q2).} We train four versions of the 0.5B model that differ only in how much of the page they read (Figure~\ref{fig:example}, bottom). \emph{Full page}: the whole tree. This is our main model, and we call it \textbf{E1}. If the input would exceed 2,048 tokens we keep the largest block of lines centred on the acted-on element that fits, which is needed for 17.5\% of dev pages. \emph{25-line} and \emph{5-line window}: only the acted-on line and the $k=25$ or $k=5$ lines on either side of it. A fallback action has no such element, so its window is the first $2k+1$ lines of the page. \emph{No page}: objective, URL and action only. The action string of a located action always repeats the acted-on line (Figure~\ref{fig:example}).
+
+\paragraph{Baselines.} (1) \emph{No change}: always answer \texttt{None} in all three lists. (2) The 0.5B model without fine-tuning, \emph{zero-shot} (instruction only) and \emph{two-shot} (two solved training examples in the prompt, one of which changes nothing). (3) The RLVR-World authors' released supervised model (before its reinforcement-learning stage), which we downloaded and scored on our splits with its own prompt. Its released weights hold 1.8B parameters, all fine-tuned on the released data, which include our dev and test tasks. We therefore treat it as a reference point, not a fair competitor.
+
+\paragraph{Further runs.} To probe generalisation we train six variants of E1: on 25\% and on 50\% of the training tasks; with 4,468 extra transitions for our training tasks taken from Chae et al.'s larger original release; with all pages of one website (the forum, or the map) removed from training; and with the released reasoning passage restored in front of each answer (``rationale first'').
+
+\paragraph{Code.} All code is ours, written in PyTorch with the Hugging Face \texttt{transformers} and \texttt{peft} libraries and with help from an AI coding assistant, as course policy permits. We do not use RLVR-World's code. We reimplemented its scoring function and checked that ours returns identical scores on 1,200 prediction--answer pairs.
+
+\section{Experiments}
+\label{sec:exp}
+
+\paragraph{Evaluation.} \emph{Exact F1}, exact-match F1 over the predicted lines, is RLVR-World's metric. Each line of each list is an item, and \texttt{None} is the single item of an empty list. A predicted item is correct only if the identical line, ID included, appears in the same list of the reference. Precision, recall and F1 are computed per transition and averaged over transitions. \emph{ID-free F1} is our addition: it removes the leading \texttt{[id]} from every item before matching. The browser gives new elements fresh IDs that cannot be inferred from the input, so exact F1 punishes a model for something unknowable (Figure~\ref{fig:example}). Our mentor asked how lines that become identical without their IDs are handled. We match them as multisets: three changed \code{link 'Edit'} lines need three predictions (31\% of dev answers contain such repeats). \emph{Balanced accuracy} measures whether the model knows that anything changes at all. It is the mean of two shares: changing transitions for which the model predicts a change, and unchanged transitions for which it predicts none. We use it at our mentor's suggestion in place of plain accuracy, which rewards always answering ``changes'' with 91\%; balanced accuracy gives that strategy, and the no-change baseline, 50\%. For uncertainty we use a \emph{bootstrap}: we resample tasks with replacement 5,000 times (whole tasks, because the steps of one task are related) and report the middle 95\% of the resulting scores, or of the resulting score differences when we compare two models.
+
+\paragraph{Experimental details.} All runs use AdamW with learning rate $2\times10^{-4}$, 3\% linear warm-up then linear decay, two epochs, batch size 1 with gradients accumulated over 8 examples (784 updates for E1), and a 2,048-token limit (on input plus answer in training, on the input at test time). To fit GPU memory, training skips transitions whose answer exceeds 768 tokens (644 of 3,773). These long answers stay in dev and test. Decoding is greedy with at most 768 new tokens. The rationale-first run and the authors' model write a reasoning passage first and use 1,280 tokens instead. E1 trains in 24 minutes on one NVIDIA L4 GPU and the 1.5B model in about an hour. We trained the 1.5B model on the full page and on the better of the two windows on dev (25 lines). As our mentor advised, every dev score uses all 531 dev transitions, not the 200 sampled for our milestone. All choices were made on dev, and the test set was scored once, at the end. The further runs of Section~\ref{sec:approach} were scored on dev only. Each configuration was trained with a single random seed.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Main results (\%). P, R and F1 are exact-match, ``ID-free'' is F1 with element IDs removed, and ``Bal.'' is balanced accuracy of change detection. Dev has 531 transitions and test 490. Bold marks our best result per column. $^\dagger$All weights fine-tuned by its authors on data that include our dev and test tasks.}
+  \label{tab:main}
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    & \multicolumn{5}{c}{Dev} & \multicolumn{3}{c}{Test} \\
+    \cmidrule(lr){2-6}\cmidrule(l){7-9}
+    Method & P & R & F1 & ID-free & Bal. & F1 & ID-free & Bal. \\
+    \midrule
+    Always ``no change'' & 39.2 & 24.7 & 27.6 & 27.6 & 50.0 & 28.6 & 28.6 & 50.0 \\
+    Qwen2.5-0.5B, zero-shot & 2.8 & 2.4 & 2.0 & 2.0 & 54.5 & 2.8 & 3.0 & 56.7 \\
+    Qwen2.5-0.5B, two-shot & 19.1 & 13.6 & 14.4 & 15.9 & 53.0 & 16.0 & 17.9 & 56.1 \\
+    \midrule
+    0.5B + LoRA, no page & 40.2 & 34.9 & 35.3 & 52.2 & 84.4 & 35.8 & 54.0 & 78.6 \\
+    0.5B + LoRA, 5-line window & 57.6 & 47.5 & 49.2 & 57.9 & 88.6 & 50.4 & 59.2 & 87.1 \\
+    0.5B + LoRA, 25-line window & 60.0 & 50.0 & 51.6 & 58.2 & 88.4 & 54.6 & 61.6 & 86.3 \\
+    0.5B + LoRA, full page (E1) & 60.1 & 50.6 & 52.3 & 59.9 & 92.2 & 54.5 & 60.9 & 92.3 \\
+    1.5B + LoRA, 25-line window & 62.3 & \textbf{52.6} & 54.3 & \textbf{61.7} & \textbf{93.0} & 55.8 & 63.0 & 91.8 \\
+    1.5B + LoRA, full page & \textbf{63.2} & \textbf{52.6} & \textbf{54.4} & 60.9 & 92.5 & \textbf{55.9} & \textbf{63.3} & \textbf{93.1} \\
+    \midrule
+    RLVR-World authors' model (1.8B)$^\dagger$ & 57.7 & 55.6 & 54.7 & 65.5 & 84.2 & 55.0 & 63.1 & 75.6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:main} gives the main results. \emph{Fine-tuning is what makes the task possible (Q1).} Zero-shot, the 0.5B model scores 2.0 F1 on dev. It follows the three-list layout but fills the lists with bare IDs, empty brackets or JSON: only 33 of its 531 answers contain a well-formed tree line. Two examples in the prompt repair the format (490 of 531) but lift F1 only to 14.4, still well below the 27.6 that the no-change baseline earns for free, because a correct \texttt{None} in each list counts as a hit. So fine-tuning teaches more than the output format. Fine-tuned on the full page (E1), the model reaches 52.3 on dev (95\% interval 46.1 to 58.1) and 54.5 on test. Its balanced accuracy is 92: it recognises all 49 unchanged dev transitions and 84\% of the changing ones. The gap of 6 to 8 points between exact and ID-free F1 is the price of IDs it cannot know.
+
+E1 is only 2.4 points behind the authors' model on dev (interval of the difference $-0.5$ to $5.4$) and 0.4 on test ($-2.8$ to $3.5$), although that model is 3.6 times larger, has all its weights fine-tuned, and was trained on these tasks. The authors' model leads clearly in ID-free F1 on dev (65.5 against 59.9; interval of the difference 2.0 to 9.2) and finds more of the changed lines (Section~\ref{sec:fail}), but it is worse at detecting change (balanced accuracy 84 and 76), because it predicts a change for 27\% of the unchanged dev transitions and 42\% of the unchanged test ones.
+
+\emph{Model size helps a little (Q3).} The 1.5B model gains 2.1 points over E1 on dev (interval of the difference 0.4 to 4.2) and 1.3 on test ($-0.1$ to 3.2), for 2.8 times the training time. In ID-free F1 the gains are 0.9 ($-1.1$ to 3.2) and 2.4 (0.5 to 4.5). That puts it level with the authors' model (0.3 behind on dev, 0.9 ahead on test; both intervals include zero).
+
+\section{Analysis}
+
+\subsection{How much of the page is needed? (Q2)}
+
+\begin{table}[t]
+  \centering\small
+  \caption{Page context on dev, split by whether the action names an element we can find on the page. ``Says no change'' counts fallback transitions answered with three empty lists; 25 of the 68 truly change nothing.}
+  \label{tab:context}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    & & \multicolumn{2}{c}{Located ($n=463$)} & \multicolumn{3}{c}{Fallback ($n=68$)} \\
+    \cmidrule(lr){3-4}\cmidrule(l){5-7}
+    Model and context & Input tokens & F1 & ID-free & F1 & ID-free & Says no change \\
+    \midrule
+    Always ``no change'' & -- & 25.8 & 25.8 & 39.9 & 39.9 & 68 \\
+    0.5B, no page & 169 & 35.1 & 53.5 & 36.8 & 42.9 & 44 \\
+    0.5B, 5-line window & 342 & 50.6 & 60.5 & 39.8 & 39.8 & 67 \\
+    0.5B, 25-line window & 825 & 53.3 & 60.9 & 39.9 & 39.9 & 68 \\
+    0.5B, full page (E1) & 1,137 & 53.3 & 62.0 & 45.4 & 45.5 & 57 \\
+    1.5B, 25-line window & 825 & 55.6 & 64.1 & 45.2 & 45.7 & 55 \\
+    1.5B, full page & 1,137 & 56.1 & 63.3 & 43.4 & 44.4 & 58 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A window of 25 lines on either side of the acted-on element matches the full page in exact F1: it loses 0.7 points on dev (interval $-2.2$ to $+0.9$) and gains 0.1 on test. Our mentor suggested separating located from fallback actions, and that split explains the result (Table~\ref{tab:context}). On located actions the 25-line window scores exactly what the full page does in exact F1 (53.3), and one point less in ID-free F1, with 27\% fewer input tokens. On fallback actions the ``window'' is only the top of the page, and both windowed 0.5B models answer ``no change'' for essentially every one of them (68 and 67 of 68), which is right for only 25 (the 1.5B window model does so for 55). That is why their fallback F1 equals the no-change baseline.
+
+Equal F1 hides a difference in behaviour on located actions too. Of the 178 dev clicks that change the page, the window model answers ``no change'' for 45 and the full-page model for 17 (difference 15.7 points, interval 9.9 to 22.0); on test it is 54 against 10 of 186. Yet their F1 on clicks is the same (41.8 and 41.6), because the changes that only the full-page model notices are ones it cannot describe: on dev there are 28 such clicks, 22 of them change more than 20 lines, and it scores 8.4 F1 on them. The full page thus tells the model that a large change is coming, not what it will be. Together with the fallback actions, these missed changes lower the window model's balanced accuracy from 92 to 88 (86 against 92 on test). Part of the difference may come from training on windows or from run-to-run variation, not from the input at prediction time: it persists on the 165 dev transitions whose page fits inside the window, where both models read the same input (40 misses against 28).
+
+Shrinking the window to 5 lines costs 3.1 points on dev ($-4.9$ to $-1.5$) and 4.1 on test, and unlike the 25-line window it also loses on located actions (50.6 against 53.3). Removing the page costs 17 points of exact F1 but only 8 of ID-free F1: from the action alone, which repeats the acted-on line, the model can still say that a text box gains focus and the typed text appears, but it cannot copy the IDs of the other changed lines. Finally, E1 itself reads a cut page for the 93 dev pages that exceed 2,048 tokens. The 25-line model, which is never cut, scores 64.4 on these against E1's 63.7, which suggests that the cut costs little.
+
+\subsection{Does it generalise?}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=0.8cm,font=\scriptsize,text=viztext]
+    % ---------------- (a) amount of training data: y = 2.9 units * F1/60, x = 0.00125cm per example
+    \foreach \v/\y in {0/0,20/0.967,40/1.933,60/2.9}{
+      \draw[vizgrid,line width=0.3pt] (0,\y) -- (5.6,\y);
+      \node[anchor=east,text=viztexttwo,inner sep=2pt] at (0,\y) {\v};
+    }
+    \draw[viztexttwo,line width=0.4pt] (0,0) -- (5.6,0);
+    \draw[viztexttwo,line width=0.9pt,dash pattern=on 3.5pt off 2.5pt] (0,1.334) -- (5.6,1.334);
+    \node[anchor=south west,text=viztexttwo,inner sep=2pt] at (0.02,1.334) {always ``no change'': 27.6};
+    \draw[vizblue,line width=1.2pt,line join=round,line cap=round] (1.078,2.136) -- (2.113,2.373) -- (3.911,2.528) -- (5.203,2.475);
+    \foreach \p in {(1.078,2.136),(2.113,2.373),(3.911,2.528),(5.203,2.475)}{\fill[white] \p circle (2.7pt); \fill[vizblue] \p circle (1.9pt);}
+    \node[anchor=south,inner sep=3.5pt] at (1.078,2.136) {44.2};
+    \node[anchor=south,inner sep=3.5pt] at (2.113,2.373) {49.1};
+    \node[anchor=south,inner sep=3.5pt] at (3.911,2.528) {52.3};
+    \node[anchor=south,inner sep=3.5pt] at (5.203,2.475) {51.2};
+    \node[anchor=north,align=center,inner sep=3pt] at (1.078,0) {862\\[-1pt](25\%)};
+    \node[anchor=north,align=center,inner sep=3pt] at (2.113,0) {1,690\\[-1pt](50\%)};
+    \node[anchor=north,align=center,inner sep=3pt] at (3.911,0) {3,129\\[-1pt](100\%)};
+    \node[anchor=north,align=center,inner sep=3pt] at (5.203,0) {4,162\\[-1pt](+extra)};
+    \node[anchor=north] at (2.8,-0.9) {training examples (share of training tasks)};
+    \node[anchor=south west,inner sep=0pt] at (-0.45,3.5) {\textbf{(a)} Dev exact F1 by amount of training data};
+    % ---------------- (b) held-out websites: y = 2.9cm * F1/80
+    \begin{scope}[xshift=7.65cm]
+      \foreach \v/\y in {0/0,20/0.725,40/1.45,60/2.175,80/2.9}{
+        \draw[vizgrid,line width=0.3pt] (0,\y) -- (4.95,\y);
+        \node[anchor=east,text=viztexttwo,inner sep=2pt] at (0,\y) {\v};
+      }
+      \vizbar{0.55}{0.5}{1.138}{vizgray}
+      \vizbar{1.12}{0.5}{1.378}{vizorange}
+      \vizbar{1.69}{0.5}{2.088}{vizblue}
+      \vizbar{2.95}{0.5}{0.848}{vizgray}
+      \vizbar{3.52}{0.5}{0.914}{vizorange}
+      \vizbar{4.09}{0.5}{2.465}{vizblue}
+      \draw[viztexttwo,line width=0.4pt] (0,0) -- (4.95,0);
+      \node[anchor=south,inner sep=2pt] at (0.80,1.138) {31.4};
+      \node[anchor=south,inner sep=2pt] at (1.37,1.378) {38.0};
+      \node[anchor=south,inner sep=2pt] at (1.94,2.088) {57.6};
+      \node[anchor=south,inner sep=2pt] at (3.20,0.848) {23.4};
+      \node[anchor=south,inner sep=2pt] at (3.77,0.914) {25.2};
+      \node[anchor=south,inner sep=2pt] at (4.34,2.465) {68.0};
+      \node[anchor=north,align=center,inner sep=3pt] at (1.37,0) {forum pages\\[-1pt]($n=78$)};
+      \node[anchor=north,align=center,inner sep=3pt] at (3.77,0) {map pages\\[-1pt]($n=153$)};
+      \node[anchor=south west,inner sep=0pt] at (-0.45,3.5) {\textbf{(b)} Dev exact F1 on one website's pages};
+      \fill[vizgray] (-0.45,3.1) rectangle ++(0.16,0.2); \node[anchor=west,inner sep=2pt] at (-0.28,3.2) {no change};
+      \fill[vizorange] (1.15,3.1) rectangle ++(0.16,0.2); \node[anchor=west,inner sep=2pt] at (1.32,3.2) {site held out};
+      \fill[vizblue] (3.0,3.1) rectangle ++(0.16,0.2); \node[anchor=west,inner sep=2pt] at (3.17,3.2) {all sites (E1)};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Generalisation of the full-page 0.5B model (E1). (a) Dev exact F1 against the number of training examples; the last point adds transitions from a larger release, and the dashed line is the no-change baseline. (b) Dev exact F1 on one website's pages when that website is removed from training (``site held out''), against training on all sites and the no-change baseline.}
+  \label{fig:general}
+\end{figure}
+
+\paragraph{More data helps, with diminishing returns.} Figure~\ref{fig:general}a shows exact F1 rising from 44.2 with a quarter of the training tasks to 52.3 with all. Both reduced runs are reliably below E1 (differences $-8.1$, interval $-10.3$ to $-5.9$, and $-3.2$, $-5.1$ to $-1.5$), although with two epochs each, less data also means fewer updates. The extra release does not help further (51.2; interval of the difference $-2.8$ to $+0.4$), but it is a weak test: most of its answers are long and skipped in training, so it adds only 1,033 examples.
+
+\paragraph{Scores depend on knowing the website.} Our mentor asked how much of the score comes from dev tasks sharing websites with training. Figure~\ref{fig:general}b gives the answer: most of it. When all map pages are removed from training, F1 on the dev map pages falls from 68.0 to 25.2 (interval of the drop 37.5 to 48.1), only 1.8 above the 23.4 of the no-change baseline. For the forum it falls from 57.6 to 38.0 (interval of the drop 11.6 to 28.9), 6.6 above its baseline of 31.4, and in ID-free F1 from 75.4 to 42.1. (Dev holds only 12 map and 9 forum tasks, hence the wide intervals.) Scores on the other sites move by at most 5 points in either direction, so what is lost is knowledge of the missing site. The model has thus learned how these five sites respond more than how web pages behave in general.
+
+\subsection{Where does it fail?}\label{sec:fail}
+
+\begin{table}[t]
+  \centering\small
+  \caption{Dev exact F1 by number of changed lines and by answer length (E1 also with ID-free F1). Long answers exceed 768 tokens and were never trained on. $^\dagger$As in Table~\ref{tab:main}.}
+  \label{tab:subsets}
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    & & & & \multicolumn{2}{c}{0.5B full page (E1)} & 1.5B & Authors' \\
+    \cmidrule(lr){5-6}
+    Subset & & $n$ & No change & F1 & ID-free & full page & model$^\dagger$ \\
+    \midrule
+    Changed lines & 0 & 49 & 100.0 & 100.0 & 100.0 & 100.0 & 80.8 \\
+    & 1--5 & 190 & 41.4 & 77.9 & 88.9 & 79.8 & 75.8 \\
+    & 6--20 & 99 & 14.3 & 45.0 & 54.7 & 47.8 & 48.1 \\
+    & over 20 & 193 & 2.4 & 18.7 & 24.0 & 21.3 & 30.7 \\
+    \midrule
+    Answer length & short & 435 & 33.5 & 61.9 & 70.5 & 64.0 & 61.7 \\
+    & long & 96 & 0.9 & 8.8 & 12.0 & 11.3 & 23.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Large changes.} Table~\ref{tab:subsets} shows that E1 is accurate when few lines change (77.9 F1 and 88.9 ID-free F1 for one to five lines) and poor when many do (18.7 for more than 20). Following our mentor's suggestion we report long answers separately: E1 scores 8.8 on them on dev against 61.9 on the rest, and 7.3 against 66.3 on test. Long answers were left out of training, and when a click loads a new page, the new content is not in the input at all. Clicks accordingly score 41.6 F1 on dev against 62.0 for typing. Only 6 of E1's 531 answers reach the 768-token decoding limit: the model stops early. On the changing dev transitions the reference lists 28 lines on average and E1 writes 6. Counting lines instead of transitions and ignoring IDs, it finds 17\% of the lines that change, at 77\% precision. The authors' model, which was trained on long answers, is bolder: it writes 17 lines per changing transition and finds 36\% of the changed lines, at 57\% precision (on test, 33\% at 58\%, against E1's 15\% at 82\%). The similar F1 of the two models thus hides opposite habits.
+
+\paragraph{Wrong ``no change'' answers.} E1 wrongly answers ``no change'' for 75 of the 482 changing dev transitions. Of these, 21 are hovers, mostly ones that open a menu, and 32 are fallback actions. On \texttt{hover} and \texttt{scroll} its F1 (56.5 and 62.2) equals the no-change baseline exactly: for these actions it has learned that predicting nothing is the safest answer. The exact metric makes it safe, because a correct \texttt{None} in an empty list counts as a hit.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Error analysis of E1 on dev. Left: every prediction, classified automatically. Right: 50 randomly sampled predictions that are not exactly right, each given one label by hand.}
+  \label{tab:errors}
+  \begin{tabular}[t]{@{}lrr@{}}
+    \toprule
+    All 531 predictions & $n$ & \% \\
+    \midrule
+    Exactly right & 151 & 28 \\
+    Right except for IDs & 63 & 12 \\
+    Partly right & 216 & 41 \\
+    Wrongly says ``no change'' & 75 & 14 \\
+    Nothing right & 26 & 5 \\
+    \bottomrule
+  \end{tabular}
+  \hspace{1.5em}
+  \begin{tabular}[t]{@{}lr@{}}
+    \toprule
+    50 sampled errors & $n$ \\
+    \midrule
+    Invented content & 16 \\
+    Incomplete: correct lines, others missing & 10 \\
+    Wrong IDs only & 8 \\
+    Misjudged the kind of effect & 8 \\
+    Wrongly says ``no change'' & 6 \\
+    Right lines in the wrong list & 2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Error analysis.} Table~\ref{tab:errors} classifies all E1 dev predictions automatically and 50 sampled errors by hand (an AI assistant proposed each label and we checked all 50). The largest group (16) is invented content: results, messages or pages that only the server knows (7), the wrong text after typing into a field that already holds text (6), and stray lines (3). For the map search \code{Times Square}, the model correctly lists the 16 lines that disappear, then writes \code{StaticText 'No results found'} where the reference has more than twenty lines of results. Such results live on the server, not on the page, so page context alone cannot supply them. The next groups are incomplete answers (10), wrong IDs only (8), and misjudging the kind of effect (8), typically treating a click that loads a new page as a mere change of focus. The first and fourth groups match two failure types that Chae et al.~\cite{chae2025wma} report for their 8B world model: counterfactual imagination (predicting content that does not appear) and poor understanding of web functions.
+
+\paragraph{Writing a rationale first hurts.} Our proposal asked, as a stretch goal, whether reasoning before answering helps a small model. It does not: trained to write the released reasoning passage before its answer, the 0.5B model drops from 52.3 to 41.6 F1 on dev (interval of the difference $-13.2$ to $-8.2$), and like the authors' model it predicts a change for a quarter of the unchanged transitions. That run had a higher token limit (Section~\ref{sec:exp}), so the comparison is not exact.
+
+\section{Conclusion}
+
+A 0.5B model with 8.8M trained parameters and 24 minutes of training predicts the effects of web actions on unseen tasks within a point of exact F1 of a model 3.6 times its size with all weights fine-tuned, and in exact F1 it needs only the 25 lines around the acted-on element to do so, at the price of missing more changes. Three limits qualify this result. The model's skill is tied to the sites it was trained on: on each of the two sites we held out, it is only 2 to 7 points better than predicting no change. It is precise but incomplete, writing about a fifth as many lines as actually change and almost nothing of a newly loaded page, and it invents content that only the server knows. The task-level split, ID-free matching, balanced accuracy, and the located/fallback and long-answer breakdowns each changed what we concluded.
+
+\paragraph{Limitations and future work.} Each configuration was trained with one random seed, on one dataset covering five sites, so our intervals reflect the choice of evaluation tasks but not run-to-run variation. We measured prediction quality only, and did not test whether these predictions help an agent choose actions, or how far the model relies on the action it is given. We also did not reach our proposal's other stretch goal, RLVR-World's reinforcement-learning stage. The clearest next steps are to train on long answers, to train on many more websites, as WebWorld~\cite{xiao2026webworld} does at scale, and to let the model say when an outcome depends on content it cannot see.
+
+\newpage
+
+\paragraph{Team contributions}
+\textbf{Ashlee Chae} surveyed the related work, helped design the experiments, ran training and evaluation runs, and analysed the results and wrote the report with Lynsey.
+\textbf{Lynsey Overturf} prepared the data and the scoring code, helped design the experiments, ran training and evaluation runs, and analysed the results and wrote the report with Ashlee.
+The two authors contributed equally.
+
+\bibliographystyle{unsrt}
+\IfFileExists{references.bib}{\bibliography{references}}{}
+
+\end{document}
