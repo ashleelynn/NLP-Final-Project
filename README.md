@@ -1,4 +1,4 @@
-# How small can a web world model be?
+# Small Fine-Tuned World Models for Web Pages
 
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-LoRA-EE4C2C?logo=pytorch&logoColor=white)
