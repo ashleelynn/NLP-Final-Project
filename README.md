@@ -2,6 +2,13 @@
 
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-LoRA-EE4C2C?logo=pytorch&logoColor=white)
+![Transformers](https://img.shields.io/badge/Transformers-Hugging_Face-FFD21E?logo=huggingface&logoColor=white)
+![PEFT](https://img.shields.io/badge/PEFT-Hugging_Face-FFD21E?logo=huggingface&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-data-150458?logo=pandas&logoColor=white)
+
+![AWS](https://img.shields.io/badge/AWS-SageMaker-FF9900)
+![Colab](https://img.shields.io/badge/Google_Colab-notebooks-F9AB00?logo=googlecolab&logoColor=white)
+![Kaggle](https://img.shields.io/badge/Kaggle-notebooks-20BEFF?logo=kaggle&logoColor=white)
 ![Model](https://img.shields.io/badge/Model-Qwen2.5_0.5B_%7C_1.5B-5B3CC4)
 ![Data](https://img.shields.io/badge/Data-WebArena-2EA44F)
 
